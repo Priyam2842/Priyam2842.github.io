@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Priyam Bhatnagar — Robotics Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F5F5F2;
-    --panel:#FFFFFF;
-    --ink:#14181C;
-    --graphite:#5B6570;
-    --blue:#1F5FA8;
-    --blue-dim:#E7EEF6;
-    --amber:#D97B29;
-    --grid-line:rgba(20,24,28,0.08);
-    --hairline:rgba(20,24,28,0.14);
-    --display:'Space Grotesk',sans-serif;
+    --bg:#04050b;
+    --panel:rgba(9,12,26,0.84);
+    --ink:#e6ecf5;
+    --graphite:#93a0b8;
+    --blue:#f2a14a;
+    --blue-dim:rgba(242,161,74,0.13);
+    --amber:#6fe3ff;
+    --grid-line:rgba(150,180,230,0.05);
+    --hairline:rgba(150,180,230,0.17);
+    --display:'Orbitron',sans-serif;
     --body:'Inter',sans-serif;
-    --mono:'JetBrains Mono',monospace;
+    --mono:'Share Tech Mono','Courier New',monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -28,10 +28,6 @@
     color:var(--ink);
     font-family:var(--body);
     line-height:1.55;
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size:32px 32px;
   }
   a{color:inherit;text-decoration:none;}
   .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
@@ -39,7 +35,7 @@
   /* NAV */
   nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(245,245,242,0.86);
+    background:rgba(4,5,12,0.78);
     backdrop-filter:blur(8px);
     border-bottom:1px solid var(--hairline);
   }
@@ -85,31 +81,80 @@
   }
   .statusline b{color:var(--ink);font-weight:500;}
 
-  /* path animation */
-  .pathwrap{margin-top:56px;border:1px solid var(--hairline);background:var(--panel);}
-  .pathwrap .caption{
+  /* ROBOT BAY: Unitree G1 picks the project */
+  #work{padding-top:0;border-top:none;}
+  .bay{border:1px solid var(--hairline);background:var(--panel);}
+  .bay .caption{
     font-family:var(--mono);font-size:11.5px;color:var(--graphite);
-    padding:10px 16px;border-bottom:1px solid var(--hairline);display:flex;justify-content:space-between;
+    padding:10px 16px;border-bottom:1px solid var(--hairline);display:flex;justify-content:space-between;gap:12px;
   }
-  svg.pathsvg{display:block;width:100%;height:auto;}
-  .grid-dot{fill:var(--hairline);}
-  .path-line{
-    fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:900;stroke-dashoffset:900;
-    animation:draw 3.2s ease-in-out infinite;
+  .bay-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hairline);}
+  .bay-tab{
+    font:inherit;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--graphite);
+    background:none;border:0;border-right:1px solid var(--hairline);padding:14px 16px 13px;text-align:left;
+    cursor:pointer;display:flex;flex-direction:column;gap:3px;position:relative;transition:background .15s,color .15s;
   }
-  .node{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;}
-  .node.start{fill:var(--amber);stroke:var(--amber);}
-  .node.goal{fill:var(--blue);stroke:var(--blue);}
-  @keyframes draw{
-    0%{stroke-dashoffset:900;}
-    55%{stroke-dashoffset:0;}
-    85%{stroke-dashoffset:0;}
-    100%{stroke-dashoffset:900;}
+  .bay-tab:last-child{border-right:0;}
+  .bay-tab b{font-family:var(--display);font-size:15px;font-weight:600;color:var(--ink);letter-spacing:0;}
+  .bay-tab:hover b{color:var(--blue);}
+  .bay-tab[aria-selected="true"]{background:var(--blue-dim);color:var(--blue);}
+  .bay-tab[aria-selected="true"]::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue);}
+  .bay-tab:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;}
+  svg.stage{display:block;width:100%;height:auto;}
+  .stage .grid-dot{fill:rgba(150,180,230,.13);}
+  .stage .slot{cursor:pointer;outline:none;}
+  .stage .slot .slot-hit{fill:transparent;}
+  .stage .slot .slot-mark{fill:none;stroke:transparent;stroke-width:1.5;stroke-dasharray:4 4;}
+  .stage .slot:hover .slot-mark,.stage .slot:focus-visible .slot-mark{stroke:var(--blue);}
+  .stage .slot.on .slot-label{fill:var(--blue);}
+  .stage .slot-label{font-family:var(--mono);font-size:10.5px;fill:var(--graphite);letter-spacing:.04em;}
+  .stage .visor{fill:#5fd0ff;animation:visor 3.4s ease-in-out infinite;}
+  @keyframes visor{0%,100%{opacity:.95}50%{opacity:.45}}
+  .stage .scan{opacity:0;transition:opacity .35s;}
+  .stage .scan.show{opacity:1;}
+  .stage .scan text{font-family:var(--mono);font-size:11px;fill:var(--blue);}
+  .bay-console{
+    font-family:var(--mono);font-size:11.5px;color:var(--graphite);padding:10px 16px;
+    border-top:1px solid var(--hairline);display:flex;justify-content:space-between;gap:12px;
   }
-  @media (prefers-reduced-motion: reduce){
-    .path-line{animation:none;stroke-dashoffset:0;}
+  .bay-console .live{color:var(--ink);}
+  .bay-console .live::before{content:'> ';color:var(--blue);}
+
+  /* project panel */
+  .proj-panel{
+    margin-top:20px;border:1px solid var(--hairline);background:var(--panel);padding:28px;
+    display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:start;
   }
+  .proj-panel[hidden]{display:none;}
+  .proj-panel .kicker{font-family:var(--mono);font-size:11.5px;color:var(--blue);letter-spacing:.06em;text-transform:uppercase;}
+  .proj-panel h3{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.4vw,24px);line-height:1.2;margin-top:8px;}
+  .proj-panel .period{font-family:var(--mono);font-size:11.5px;color:var(--graphite);margin-top:6px;}
+  .proj-panel p.sum{font-size:14.5px;margin-top:14px;}
+  .proj-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .proj-links a{font-family:var(--mono);font-size:12px;padding:8px 12px;border:1px solid var(--ink);border-radius:2px;transition:all .15s;}
+  .proj-links a:hover{background:var(--ink);color:var(--bg);}
+  .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .media-grid figure{margin:0;border:1px solid var(--hairline);background:var(--bg);min-width:0;}
+  .media-grid figure.wide{grid-column:1 / -1;}
+  .media-grid img,.media-grid video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000;}
+  .media-grid figure.wide img,.media-grid figure.wide video{aspect-ratio:16/9;}
+  .media-grid figure.wide video.auto{aspect-ratio:15/7;object-fit:cover;}
+  .media-grid img.contain{object-fit:contain;background:var(--bg);}
+  .media-grid figcaption{
+    font-family:var(--mono);font-size:10.5px;color:var(--graphite);padding:7px 10px;border-top:1px solid var(--hairline);
+    display:flex;justify-content:space-between;gap:8px;
+  }
+  .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#000;}
+  .yt img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;opacity:.92;}
+  .yt span{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-size:12.5px;
+    background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:2px;transition:background .15s;white-space:nowrap;
+  }
+  .yt:hover span,.yt:focus-visible span{background:var(--blue);}
+  .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  svg.blueprint{display:block;width:100%;height:auto;background:var(--blue-dim);}
+  svg.blueprint text{font-family:var(--mono);font-size:5.2px;fill:var(--blue);}
+  svg.blueprint .call{stroke:var(--blue);stroke-width:.5;fill:none;}
 
   /* SECTIONS */
   section{padding:64px 0;border-top:1px solid var(--hairline);}
@@ -192,14 +237,76 @@
   .foot-meta{margin-top:30px;font-family:var(--mono);font-size:11.5px;color:var(--graphite);text-align:center;}
 
   @media (max-width:760px){
-    .about-grid,.proj-grid,.edu-grid,.skill-groups,.contact-box,.demo-grid{grid-template-columns:1fr;}
+    .about-grid,.proj-grid,.edu-grid,.skill-groups,.contact-box,.demo-grid,.proj-panel{grid-template-columns:1fr;}
+    .bay-tabs{grid-template-columns:1fr 1fr;}
+    .bay-tab:nth-child(2){border-right:0;}
+    .bay-tab:nth-child(-n+2){border-bottom:1px solid var(--hairline);}
+    .bay .caption span:last-child,.bay-console span:last-child{display:none;}
+    .proj-panel{padding:20px;}
+    .stage .slot-label{display:none;}
     .tl-item{grid-template-columns:1fr;gap:6px;}
     .navlinks{display:none;}
     .card.wide{grid-column:auto;}
   }
+
+  /* ===== DEEP-SPACE PIXEL THEME ===== */
+  canvas#bgfx{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;image-rendering:pixelated;image-rendering:crisp-edges;display:block;}
+  body{background:var(--bg);}
+  h1{font-weight:700;letter-spacing:.03em;text-shadow:0 0 28px rgba(242,161,74,.28);}
+  h1,.sectionhead h2,.contact-box h2{color:#f4f7fc;}
+  .sectionhead h2,.contact-box h2,.tl-role,.card h3,.proj-panel h3,.edu-card .school{letter-spacing:.02em;}
+  .role{font-family:var(--body);}
+  .eyebrow,.navlinks,.brand,.statusline,.tag-chip,.metric,.bay-tab,.btn,.proj-links a,.tl-date{letter-spacing:.04em;}
+  .brand .dot{box-shadow:0 0 10px var(--blue);}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#1a0f05;}
+  .btn.primary:hover{background:#ffc27a;border-color:#ffc27a;}
+  .btn.ghost{border-color:var(--hairline);}
+  .btn.ghost:hover{background:var(--ink);color:var(--bg);}
+  .proj-links a{border-color:var(--hairline);}
+  .proj-links a:hover{background:var(--blue);color:#1a0f05;border-color:var(--blue);}
+  section{border-top-color:var(--hairline);}
+  .bay,.proj-panel,.card,.langbox,.contact-box{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.35);}
+  .about-grid,.tl-item,.skill-group,.edu-card,.achieve{position:relative;}
+  #about .about-grid>div:first-child,#experience .wrap,#skills .wrap,#education .wrap{
+    background:rgba(4,5,12,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  }
+  #experience .wrap,#skills .wrap,#education .wrap{padding-top:24px;padding-bottom:24px;}
+  #about .about-grid>div:first-child{padding:4px 0;}
+  .skill-tags span{background:rgba(16,17,32,.85);}
+  .stage .model{filter:drop-shadow(0 0 5px rgba(242,161,74,.28));}
+  .media-grid figure{background:rgba(4,5,12,.7);}
+  .media-grid img.contain{background:radial-gradient(circle at 50% 55%,rgba(242,161,74,.14),transparent 70%);}
+  svg.blueprint{background:#d9e4ef;}
+  svg.blueprint text{fill:#18406b;}
+  svg.blueprint .call{stroke:#18406b;}
+  .yt span{background:var(--blue);color:#1a0f05;}
+  .yt:hover span,.yt:focus-visible span{background:#ffc27a;}
+  .bay-console .live::before{content:'\25B8  ';}
+  header.hero{position:relative;}
+  .hero-card{
+    background:rgba(5,7,16,.66);backdrop-filter:blur(8px) saturate(120%);-webkit-backdrop-filter:blur(8px) saturate(120%);
+    border:1px solid var(--hairline);border-radius:4px;padding:44px 48px 36px;
+    box-shadow:0 0 0 1px rgba(0,0,0,.3),0 24px 60px rgba(0,0,0,.45);
+  }
+  .hero-card .statusline{margin-top:30px;}
+  .sectionhead{
+    display:inline-flex;padding:12px 20px;border:1px solid var(--hairline);border-radius:4px;
+    background:rgba(5,7,16,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  @media (max-width:760px){.hero-card{padding:28px 22px 24px;}}
+  header.hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse 60% 70% at 28% 48%,rgba(4,5,12,.82),rgba(4,5,12,.45) 55%,transparent 80%);}
+  ::selection{background:rgba(242,161,74,.35);}
+  h1{font-size:clamp(34px,6vw,64px);}
+  .proj-panel h3{font-size:clamp(17px,2vw,21px);line-height:1.3;}
+  .card h3,.tl-role{font-size:15.5px;}
+  .bay-tab b{font-size:13.5px;}
+  .sectionhead h2{font-size:clamp(20px,2.6vw,26px);}
+  .stage .model{filter:drop-shadow(0 0 5px rgba(111,227,255,.25));}
 </style>
 </head>
 <body>
+<canvas id="bgfx" aria-hidden="true"></canvas>
 
 <nav>
   <div class="wrap">
@@ -207,7 +314,7 @@
     <div class="navlinks">
       <a href="#about">Profile</a>
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
+      <a href="#work">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
@@ -217,6 +324,7 @@
 
 <header class="hero">
   <div class="wrap">
+    <div class="hero-card">
     <div class="eyebrow">Robotics Developer · Graduate Student, Hochschule Schmalkalden</div>
     <h1>Priyam<br>Bhatnagar</h1>
     <div class="role">Autonomous Navigation &amp; Motion Planning</div>
@@ -233,22 +341,262 @@
       <span>·</span>
       <span>Based in Schmalkalden, Germany</span>
     </div>
-
-    <div class="pathwrap">
-      <div class="caption"><span>NAV.SIM — indoor path plan, start → goal</span><span>A* / grid search</span></div>
-      <svg class="pathsvg" viewBox="0 0 1000 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated diagram of an A* path planning route across a grid, from a start node to a goal node">
-        <!-- grid dots -->
-        <g>
-          <!-- generated grid -->
-          <g id="dots"></g>
-        </g>
-        <path class="path-line" d="M 60 210 L 60 170 L 140 170 L 140 130 L 220 130 L 220 90 L 340 90 L 340 130 L 460 130 L 460 60 L 600 60 L 600 100 L 720 100 L 720 150 L 860 150 L 860 190 L 940 190" />
-        <circle class="node start" cx="60" cy="210" r="7"/>
-        <circle class="node goal" cx="940" cy="190" r="7"/>
-      </svg>
     </div>
   </div>
 </header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sectionhead"><span class="tag">00 · FEATURED</span><h2>Pick a project</h2></div>
+
+    <div class="bay">
+      <div class="caption"><span>G1.BAY — Unitree G1 + Dex3 hands, pick and present</span><span>choose a tab or click a model on the table</span></div>
+
+      <div class="bay-tabs" role="tablist" aria-label="Featured projects">
+        <button class="bay-tab" role="tab" id="tab-erc" data-id="erc" aria-controls="panel-erc" aria-selected="false">ERC 2026<b>Mars rover</b></button>
+        <button class="bay-tab" role="tab" id="tab-terra" data-id="terra" aria-controls="panel-terra" aria-selected="false" tabindex="-1">FRE 2026<b>HSM-Terra</b></button>
+        <button class="bay-tab" role="tab" id="tab-hum" data-id="hum" aria-controls="panel-hum" aria-selected="false" tabindex="-1">Junction 2026<b>Humanoid</b></button>
+        <button class="bay-tab" role="tab" id="tab-f1" data-id="f1" aria-controls="panel-f1" aria-selected="false" tabindex="-1">Racing<b>F1TENTH</b></button>
+      </div>
+
+      <svg class="stage" id="stage" viewBox="0 96 900 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated Unitree G1 humanoid robot that walks to the selected project's model on a lab table, grips it with both hands and holds it up">
+        <defs>
+          <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e4e8ec"/><stop offset=".55" stop-color="#c3cad1"/><stop offset="1" stop-color="#a9b1b9"/>
+          </linearGradient>
+
+          <!-- ERC rover "Leap One" (after the team's CAD model): rocker-bogie, mast, drill, arm -->
+          <g id="mdl-erc">
+            <rect x="36" y="-88" width="13" height="58" rx="2" fill="#eef0f2" stroke="#9aa3ad"/>
+            <rect x="39.5" y="-82" width="6" height="44" fill="#cfd5db"/>
+            <rect x="21" y="-120" width="6" height="86" fill="#f6f7f8" stroke="#9aa3ad"/>
+            <rect x="19" y="-96" width="10" height="16" rx="1" fill="#2b3036"/>
+            <rect x="22.5" y="-104" width="3" height="6" fill="#3fae5a"/>
+            <rect x="22.5" y="-111" width="3" height="6" fill="#e0b324"/>
+            <path d="M -6 -56 L 0 -86 L -40 -104" fill="none" stroke="#7e8790" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M -6 -56 L 0 -86 L -40 -104" fill="none" stroke="#f6f7f8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="0" cy="-86" r="4" fill="#9aa3ad"/>
+            <rect x="-46" y="-106" width="12" height="13" rx="2" fill="#f6f7f8" stroke="#9aa3ad"/>
+            <rect x="-45" y="-99" width="10" height="4" fill="#d9483b"/>
+            <path d="M -44 -93 L -46 -84 M -36 -93 L -34 -84" stroke="#7e8790" stroke-width="2" stroke-linecap="round"/>
+            <rect x="-14" y="-62" width="16" height="12" rx="3" fill="#eef0f2" stroke="#9aa3ad"/>
+            <path d="M -50 -50 L 48 -50 L 52 -38 L 46 -28 L -46 -28 L -53 -40 Z" fill="#f7f8f9" stroke="#9aa3ad"/>
+            <path d="M -40 -32 L -26 -46 L -12 -32 L 2 -46 L 16 -32 L 30 -46" fill="none" stroke="#c5ccd3" stroke-width="1.5"/>
+            <rect x="-58" y="-47" width="9" height="8" rx="1.5" fill="#2c6db4"/>
+            <path d="M -36 -14 L -18 -30 L 0 -14 M -18 -30 L 16 -30 L 36 -14" fill="none" stroke="#5b6570" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#2b2f34"><circle cx="-36" cy="-14" r="14"/><circle cx="0" cy="-14" r="14"/><circle cx="36" cy="-14" r="14"/></g>
+            <g fill="#e9ecef"><circle cx="-36" cy="-14" r="8"/><circle cx="0" cy="-14" r="8"/><circle cx="36" cy="-14" r="8"/></g>
+            <g fill="#b8c0c8"><circle cx="-36" cy="-14" r="4"/><circle cx="0" cy="-14" r="4"/><circle cx="36" cy="-14" r="4"/></g>
+          </g>
+
+          <!-- HSM-Terra Grasshopper '26: aluminium box, big tyres, stack light, LiDAR + depth camera at the front -->
+          <g id="mdl-terra">
+            <rect x="-52" y="-74" width="100" height="52" rx="2" fill="url(#alu)" stroke="#7d868f"/>
+            <rect x="-52" y="-74" width="6" height="52" fill="#b4bbc3"/>
+            <rect x="42" y="-74" width="6" height="52" fill="#b4bbc3"/>
+            <rect x="-52" y="-74" width="100" height="5" fill="#b4bbc3"/>
+            <rect x="-40" y="-64" width="16" height="7" rx="1" fill="#fff" stroke="#9aa3ad" stroke-width=".6"/>
+            <path d="M -20 -66 h 9 v 6 q -4.5 5 -9 0 Z" fill="#fff" stroke="#c0392b" stroke-width=".8"/>
+            <rect x="2" y="-64" width="16" height="7" rx="1" fill="#fff" stroke="#9aa3ad" stroke-width=".6"/>
+            <rect x="-44" y="-98" width="7" height="24" rx="1.5" fill="#dfe3e7" stroke="#7d868f" stroke-width=".8"/>
+            <rect x="-43" y="-97" width="5" height="7" fill="#d9483b"/>
+            <rect x="-43" y="-89" width="5" height="6" fill="#e8a21c"/>
+            <rect x="-43" y="-82" width="5" height="6" fill="#3fae5a"/>
+            <rect x="14" y="-79" width="6" height="5" fill="#3a3f45"/>
+            <ellipse cx="17" cy="-80" rx="5" ry="3" fill="#d23a2e"/>
+            <rect x="46" y="-70" width="16" height="6" rx="2" fill="#e7e9eb" stroke="#7d868f" stroke-width=".8"/>
+            <circle cx="50" cy="-67" r="1.4" fill="#2b3036"/><circle cx="58" cy="-67" r="1.4" fill="#2b3036"/>
+            <rect x="48" y="-42" width="14" height="15" rx="1.5" fill="#3c4a5a"/>
+            <rect x="48" y="-37" width="14" height="4" fill="#1f2a35"/>
+            <g fill="#23272b"><circle cx="-30" cy="-19" r="19"/><circle cx="28" cy="-19" r="19"/></g>
+            <g fill="none" stroke="#3d434a" stroke-width="3" stroke-dasharray="3 3"><circle cx="-30" cy="-19" r="16.5"/><circle cx="28" cy="-19" r="16.5"/></g>
+            <g fill="#6b737c"><circle cx="-30" cy="-19" r="7"/><circle cx="28" cy="-19" r="7"/></g>
+          </g>
+
+          <!-- Junction 2026 sorting task: tray of coloured shapes -->
+          <g id="mdl-hum">
+            <rect x="-34" y="-30" width="22" height="22" fill="#d9483b" stroke="#a5342a"/>
+            <path d="M -8 -40 v 32 a 11 4 0 0 0 22 0 v -32" fill="#2f6fc4" stroke="#21508f"/>
+            <ellipse cx="3" cy="-40" rx="11" ry="4" fill="#5a92dc" stroke="#21508f"/>
+            <path d="M 18 -8 L 31 -36 L 44 -8 Z" fill="#3fae5a" stroke="#2c7f40"/>
+            <rect x="-52" y="-20" width="14" height="12" fill="#e8b52c" stroke="#b78a19"/>
+            <path d="M -60 -9 L 60 -9 L 55 0 L -55 0 Z" fill="#3a4047"/>
+            <rect x="-60" y="-11" width="120" height="3" rx="1" fill="#5b6570"/>
+          </g>
+
+          <!-- F1TENTH 1:10 race car: open chassis, deck plate, roof-mounted 2D LiDAR, Jetson -->
+          <g id="mdl-f1">
+            <path d="M -58 -15 L 54 -15 L 60 -21 L 48 -25 L -52 -25 Z" fill="#2b3036"/>
+            <rect x="56" y="-21" width="8" height="5" rx="1" fill="#4b535c"/>
+            <path d="M -38 -14 L -30 -34 M 38 -14 L 30 -34" stroke="#9aa3ad" stroke-width="2"/>
+            <path d="M -40 -25 V -34 M -8 -25 V -34 M 22 -25 V -34 M 44 -25 V -34" stroke="#7e8790" stroke-width="1.5"/>
+            <rect x="-20" y="-31" width="32" height="6" rx="1" fill="#2f5d9a"/>
+            <rect x="-50" y="-37" width="100" height="4" rx="1" fill="#55606b"/>
+            <rect x="-30" y="-50" width="34" height="13" rx="1.5" fill="#39424b"/>
+            <path d="M -27 -48 V -40 M -23 -48 V -40 M -19 -48 V -40 M -15 -48 V -40 M -11 -48 V -40" stroke="#6b757f" stroke-width="1.2"/>
+            <circle cx="-3" cy="-44" r="4" fill="#2b3036" stroke="#7e8790"/>
+            <path d="M -28 -50 L -32 -66" stroke="#2b3036" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="-32" cy="-67" r="1.8" fill="#2b3036"/>
+            <rect x="8" y="-43" width="14" height="6" rx="1" fill="#2563a8"/>
+            <rect x="30" y="-52" width="16" height="15" rx="2.5" fill="#1d2125"/>
+            <rect x="30" y="-47" width="16" height="4" fill="#5a6672"/>
+            <g fill="#1e2226"><circle cx="-38" cy="-13" r="13"/><circle cx="38" cy="-13" r="13"/></g>
+            <g fill="#c9ced4"><circle cx="-38" cy="-13" r="6.5"/><circle cx="38" cy="-13" r="6.5"/></g>
+            <g fill="#7e8790"><circle cx="-38" cy="-13" r="2.5"/><circle cx="38" cy="-13" r="2.5"/></g>
+          </g>
+
+          <radialGradient id="halo">
+            <stop offset="0" stop-color="#f2a14a" stop-opacity=".16"/><stop offset="1" stop-color="#f2a14a" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="dotgrid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle class="grid-dot" cx="15" cy="15" r="1.3"/>
+          </pattern>
+        </defs>
+
+        <rect x="0" y="96" width="900" height="370" fill="url(#dotgrid)"/>
+        <ellipse cx="450" cy="250" rx="230" ry="190" fill="url(#halo)"/>
+        <line x1="0" y1="450" x2="900" y2="450" stroke="rgba(242,161,74,.4)"/>
+        <path d="M 410 456 h 80 M 410 452 v 8 M 490 452 v 8" stroke="var(--blue)" stroke-width="1.2" fill="none"/>
+        <text x="450" y="463" text-anchor="middle" class="slot-label" style="fill:var(--blue)">PRESENT</text>
+
+        <!-- layers: robot body, held model, arms, table, models on the table -->
+        <g id="g1-body"></g>
+        <g id="held-layer"></g>
+        <g id="g1-arms"></g>
+
+        <g id="table">
+          <path d="M 40 300 L 860 300 L 872 312 L 28 312 Z" fill="#1a2236" stroke="rgba(111,227,255,.55)"/>
+          <rect x="28" y="312" width="844" height="42" fill="rgba(10,14,30,.75)" stroke="rgba(111,227,255,.3)"/>
+          <rect x="44" y="354" width="8" height="96" fill="#2a3450"/>
+          <rect x="848" y="354" width="8" height="96" fill="#2a3450"/>
+        </g>
+        <g id="slots"></g>
+        <g id="table-models"></g>
+
+        <g class="scan" id="scan">
+          <path d="M 372 170 v -12 h 12 M 516 158 h 12 v 12 M 528 286 v 12 h -12 M 384 298 h -12 v -12" fill="none" stroke="var(--blue)" stroke-width="1.6"/>
+          <line x1="528" y1="200" x2="560" y2="172" stroke="var(--blue)" stroke-width="1"/>
+          <line x1="560" y1="172" x2="660" y2="172" stroke="var(--blue)" stroke-width="1"/>
+          <text x="564" y="166" id="scan-label">MODEL</text>
+        </g>
+      </svg>
+
+      <div class="bay-console" aria-hidden="true"><span class="live" id="bay-log">boot G1 · standing</span><span id="bay-state">idle</span></div>
+    </div>
+
+    <!-- ERC -->
+    <article class="proj-panel" id="panel-erc" role="tabpanel" aria-labelledby="tab-erc" tabindex="0">
+      <div>
+        <div class="kicker">European Rover Challenge 2026 · Software Lead</div>
+        <h3>HSM.Aries Leapone — Mars Rover Navigation Stack</h3>
+        <div class="period">06/26 – Present</div>
+        <p class="sum">A navigation stack that lets a Mars rover cross rough terrain on its own: it reads the ground, plans a drivable route, and steers around obstacles that weren't on the map.</p>
+        <ul class="tl-list">
+          <li><b>Terrain map:</b> turned a LiDAR height scan into a map that marks steep or rough ground as off-limits, so the rover avoids it instead of getting stuck.</li>
+          <li><b>Route planning:</b> switched to Hybrid-A*, which respects the rover's turning radius and heading and stopped it looping at every waypoint.</li>
+          <li><b>Obstacle avoidance:</b> Pure Pursuit path following that curves smoothly around obstacles the depth camera spots live.</li>
+          <li><b>Localization:</b> EKF fusing filtered wheel odometry with the IMU, keeping drift to 2% of distance travelled despite wheel slip on loose soil.</li>
+          <li><b>Field-ready:</b> Docker for repeatable start-up on the rover, plus a mast status light that shows marshals the rover's state at a glance.</li>
+        </ul>
+        <div class="metric">→ Best German team and 17th worldwide at ERC 2026 — the team's first participation</div>
+        <div class="tags"><span class="tag-chip">ROS2</span><span class="tag-chip">Nav2</span><span class="tag-chip">Hybrid-A*</span><span class="tag-chip">Pure Pursuit</span><span class="tag-chip">EKF</span><span class="tag-chip">DBSCAN</span><span class="tag-chip">Docker</span><span class="tag-chip">micro-ROS</span></div>
+      </div>
+      <div class="media-grid">
+        <figure class="wide"><img class="contain" src="media/projects/erc-rover-cad.webp" alt="CAD model of the Leap One rover: six wheels on a rocker-bogie, a robotic arm, a sensor mast and the sub-surface drill" loading="lazy"><figcaption><span>CAD</span><span>Leap One — arm, mast, drill</span></figcaption></figure>
+        <figure><img src="media/projects/erc-rover-chassis.jpg" alt="The real rover chassis with its six wheels in the lab" loading="lazy"><figcaption><span>BUILD</span><span>Chassis &amp; mobility</span></figcaption></figure>
+        <figure><img src="media/projects/erc-gazebo-sim.jpg" alt="The rover driving over rocky Mars-yard terrain in Gazebo simulation" loading="lazy"><figcaption><span>SIM</span><span>Mars yard in Gazebo</span></figcaption></figure>
+        <figure class="wide"><video class="auto" muted loop playsinline preload="none" poster="media/projects/erc-planner-poster.jpg" aria-label="The rover following its global path through an inflated costmap in RViz while the local planner steers it around a pillar, then the same run shown beside the rover driving the Mars yard in Gazebo"><source src="media/projects/erc-planner.mp4" type="video/mp4"></video><figcaption><span>NAVIGATION</span><span>Global path + local planner · RViz &amp; Gazebo</span></figcaption></figure>
+      </div>
+    </article>
+
+    <!-- HSM-Terra -->
+    <article class="proj-panel" id="panel-terra" role="tabpanel" aria-labelledby="tab-terra" tabindex="0">
+      <div>
+        <div class="kicker">Field Robot Event 2026 · Project Lead</div>
+        <h3>HSM-Terra — Grasshopper '26, Autonomous Robot for Agricultural Fields</h3>
+        <div class="period">12/25 – Present</div>
+        <p class="sum">Project lead for an outdoor AMR that drives itself down maize rows. Full navigation stack: LiDAR/vision perception, EKF sensor fusion, RANSAC row detection, PID-tuned lane-keeping and turning control.</p>
+        <ul class="tl-list">
+          <li><b>Row following:</b> RANSAC fits the two crop rows in the 2D LiDAR scan, and a controller keeps the robot centred between them.</li>
+          <li><b>Sensor fusion:</b> EKF across IMU, LiDAR and wheel encoders to correct odometry drift from wheel slip and shaft misalignment.</li>
+          <li><b>Headland turns:</b> a mission state machine (follow row → row end → U-turn) with a PID turning controller tuned to cut slippage.</li>
+        </ul>
+        <div class="metric">→ Outperformed 75%+ of competing teams — 5th in biodiversity monitoring, 6th in navigation and plant health at FRE 2026</div>
+        <div class="tags"><span class="tag-chip">ROS2</span><span class="tag-chip">EKF</span><span class="tag-chip">RANSAC</span><span class="tag-chip">PID Control</span><span class="tag-chip">LiDAR</span><span class="tag-chip">Gazebo</span></div>
+      </div>
+      <div class="media-grid">
+        <figure><video controls muted playsinline preload="metadata"><source src="media/hsm-terra-row-navigation.mp4" type="video/mp4"></video><figcaption><span>DEMO</span><span>Straight rows</span></figcaption></figure>
+        <figure><video controls muted playsinline preload="metadata"><source src="media/hsm-terra-curvy-row-navigation.mp4" type="video/mp4"></video><figcaption><span>DEMO</span><span>Curved rows</span></figcaption></figure>
+        <figure class="wide"><img src="media/projects/terra-grasshopper26-fre.jpg" alt="Grasshopper '26, an aluminium box robot with four large tyres, at the edge of the maize field at FRE 2026" loading="lazy"><figcaption><span>FRE 2026</span><span>Grasshopper '26 · Bernburg</span></figcaption></figure>
+        <figure><img src="media/projects/terra-grasshopper26-maize.jpg" alt="Grasshopper '26 seen from the front between maize rows" loading="lazy"><figcaption><span>FIELD</span><span>In the maize</span></figcaption></figure>
+        <figure><img src="media/projects/terra-lidar-camera.jpg" alt="Close-up of Grasshopper '26's front: SICK LiDAR and depth camera" loading="lazy"><figcaption><span>SENSORS</span><span>SICK LiDAR + depth cam</span></figcaption></figure>
+      </div>
+    </article>
+
+    <!-- Humanoid -->
+    <article class="proj-panel" id="panel-hum" role="tabpanel" aria-labelledby="tab-hum" tabindex="0">
+      <div>
+        <div class="kicker">Junction 2026, Helsinki · Aaltonomous Humanoid Challenge · team whynot</div>
+        <h3>Unitree G1 + Dex3 — Sorting Policy, Sim to Real</h3>
+        <div class="period">11/26</div>
+        <p class="sum">A humanoid that sorts coloured shapes into bins, either by fixed rules or from a written instruction. I built the policy end to end: perception, grasp planning, a safety layer, task logic and tuning on the real robot.</p>
+        <ul class="tl-list">
+          <li><b>Perception:</b> head RGB-D camera, colour (HSV) plus depth; shape from the top-face outline, cross-checked with a small ONNX classifier.</li>
+          <li><b>Planning:</b> Pinocchio IK with shape-aligned pinch grips, and hand-over between arms for objects out of one arm's reach.</li>
+          <li><b>Safety:</b> URDF convex-hull self-collision check and a no-cross-body rule on every plan, before the organisers' own safety filter.</li>
+          <li><b>Instructions:</b> started with an offline LLM (Gemma 3 4B via Ollama), then moved to a rule-based parser: an unclear instruction sorts nothing rather than risk a wrong bin.</li>
+          <li><b>Real robot:</b> colour thresholds measured on the real head camera, compensation for arm sag; one Docker image served all three tasks.</li>
+        </ul>
+        <div class="metric">→ 2nd place, Aaltonomous Humanoid Challenge at Junction 2026</div>
+        <div class="tags"><span class="tag-chip">Unitree G1</span><span class="tag-chip">Dex3</span><span class="tag-chip">Pinocchio IK</span><span class="tag-chip">RGB-D</span><span class="tag-chip">ONNX</span><span class="tag-chip">Ollama</span><span class="tag-chip">Docker</span><span class="tag-chip">Python</span></div>
+        <div class="proj-links">
+          <a href="https://youtu.be/2_OdObYl06I" target="_blank" rel="noopener">Watch the video ↗</a>
+          <a href="https://github.com/nrhitik/Junction_Hackthon/tree/main-source-code" target="_blank" rel="noopener">Source code ↗</a>
+        </div>
+      </div>
+      <div class="media-grid">
+        <figure class="wide">
+          <button class="yt" type="button" data-yt="2_OdObYl06I" aria-label="Play video: Why Not? Simulation?">
+            <img src="media/projects/humanoid-video-poster.jpg" alt="" loading="lazy"><span>▶ Play · Why Not? Simulation?</span>
+          </button>
+          <figcaption><span>VIDEO</span><span>Sim it, build it — cuz why not?</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- F1TENTH -->
+    <article class="proj-panel" id="panel-f1" role="tabpanel" aria-labelledby="tab-f1" tabindex="0">
+      <div>
+        <div class="kicker">F1TENTH (now RoboRacer) · Autonomy Lead</div>
+        <h3>F1TENTH — Autonomous 1:10 Racing Car</h3>
+        <div class="period">09/26 – Present</div>
+        <p class="sum">Leading the autonomy for a 1:10-scale race car: knowing where it is, holding its line, and going fast without crashing.</p>
+        <ul class="tl-list">
+          <li><b>Localization:</b> LiDAR scan matching with a particle filter, which works indoors without GPS and doesn't drift when the wheels slip.</li>
+          <li><b>Control:</b> lane-keeping that centres the car between the walls, since small errors at racing speed end in a crash.</li>
+          <li><b>Simulation:</b> tuning in NVIDIA Isaac Sim before risking the real car; exploring reinforcement learning for the driving policy.</li>
+        </ul>
+        <div class="tags"><span class="tag-chip">ROS2</span><span class="tag-chip">Python</span><span class="tag-chip">Particle Filter</span><span class="tag-chip">LiDAR</span><span class="tag-chip">NVIDIA Isaac Sim</span></div>
+        <div class="proj-links">
+          <a href="https://roboracer.ai/" target="_blank" rel="noopener">F1TENTH / RoboRacer ↗</a>
+        </div>
+      </div>
+      <div class="media-grid">
+        <figure class="wide">
+          <svg class="blueprint" viewBox="-100 -92 200 112" role="img" aria-label="Side-view schematic of the F1TENTH car with its 2D LiDAR, Jetson compute, motor controller and battery labelled">
+            <use href="#mdl-f1"/>
+            <path class="call" d="M 38 -52 L 50 -72 H 92"/><text x="52" y="-74">2D LiDAR</text>
+            <path class="call" d="M -13 -50 L -20 -76 H -62"/><text x="-60" y="-78">Jetson compute</text>
+            <path class="call" d="M 15 -43 L 22 -62 H 60"/><text x="24" y="-64">VESC motor ctrl</text>
+            <path class="call" d="M -4 -28 L -60 -28 V -10 H -92"/><text x="-92" y="-12">LiPo</text>
+            <path class="call" d="M 38 -13 L 60 4 H 92"/><text x="62" y="2">1:10 chassis</text>
+          </svg>
+          <figcaption><span>REFERENCE BUILD</span><span>1:10 car · LiDAR · Jetson · VESC</span></figcaption>
+        </figure>
+      </div>
+    </article>
+  </div>
+</section>
 
 <section id="about">
   <div class="wrap">
@@ -256,7 +604,7 @@
     <div class="about-grid">
       <div>
         <p>I work at the intersection of mechanical engineering and robotics software — currently completing an M.Eng. in Mechatronics and Robotics after a B.E. in Mechanical Engineering. My focus is on the perception, localization, and navigation stack: turning sensor data (LiDAR, IMU, GPS, wheel encoders) into a reliable estimate of where a robot is, and a safe, efficient plan for where it should go next.</p>
-        <p>Recent projects range from a Mars rover (European Rover Challenge 2026) and an F1TENTH race car to an agricultural field robot (Field Robot Event 2026), a GPS delivery robot, and an elderly-assistive indoor robot — giving me hands-on range across ROS/ROS2, Gazebo simulation, sensor fusion (EKF/Kalman filtering), and classical path planning (Dijkstra, A*, RANSAC-based row detection).</p>
+        <p>Recent projects range from a Unitree G1 humanoid (2nd place, Junction 2026), a Mars rover (European Rover Challenge 2026) and an F1TENTH race car to an agricultural field robot (Field Robot Event 2026), a GPS delivery robot, and an elderly-assistive indoor robot — giving me hands-on range across ROS/ROS2, Gazebo simulation, sensor fusion (EKF/Kalman filtering), and classical path planning (Dijkstra, A*, RANSAC-based row detection).</p>
       </div>
       <div class="langbox">
         <h3>Languages</h3>
@@ -274,11 +622,23 @@
     <div class="sectionhead"><span class="tag">02 · TIMELINE</span><h2>Experience</h2></div>
 
     <div class="tl-item">
+      <div class="tl-date">11/2026</div>
+      <div>
+        <div class="tl-role">Policy Developer, team whynot</div>
+        <div class="tl-org">Aaltonomous Humanoid Challenge — Junction 2026, Helsinki</div>
+        <p class="tl-desc">Built the sorting policy for a Unitree G1 with Dex3 hands end to end: perception, IK grasp planning, a safety layer, task logic and real-robot tuning.</p>
+        <ul class="tl-list">
+          <li>2nd place in the challenge.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
       <div class="tl-date">06/2026 — Present</div>
       <div>
-        <div class="tl-role">Localization &amp; Navigation Lead</div>
+        <div class="tl-role">Software Lead</div>
         <div class="tl-org">HSM.Aries Leapone — Mars Rover, European Rover Challenge 2026</div>
-        <p class="tl-desc">Responsible for how the rover maps terrain, tracks its own position, and plans and follows a route — from code to field testing.</p>
+        <p class="tl-desc">Leading the rover's software team. Previously Localization &amp; Navigation Lead, responsible for how the rover maps terrain, tracks its own position, and plans and follows a route — from code to field testing.</p>
         <ul class="tl-list">
           <li>Best German team and 17th worldwide at ERC 2026, in the team's first year competing.</li>
         </ul>
@@ -329,54 +689,8 @@
 
 <section id="projects">
   <div class="wrap">
-    <div class="sectionhead"><span class="tag">03 · BUILDS</span><h2>Projects</h2></div>
+    <div class="sectionhead"><span class="tag">03 · BUILDS</span><h2>More projects</h2></div>
     <div class="proj-grid">
-
-      <div class="card wide">
-        <div class="lead"><h3>★ HSM.Aries Leapone — Mars Rover Navigation Stack, ERC 2026</h3><span class="period">06/26–Present</span></div>
-        <p>A navigation stack that lets a Mars rover cross rough terrain on its own: it reads the ground, plans a drivable route, and steers around obstacles that weren't on the map.</p>
-        <ul class="tl-list">
-          <li><b>Terrain map:</b> turned a LiDAR height scan into a map that marks steep or rough ground as off-limits, so the rover avoids it instead of getting stuck.</li>
-          <li><b>Route planning:</b> switched to Hybrid-A*, which respects the rover's turning radius and heading and stopped it looping at every waypoint.</li>
-          <li><b>Obstacle avoidance:</b> Pure Pursuit path following that curves smoothly around obstacles the depth camera spots live.</li>
-          <li><b>Localization:</b> EKF fusing filtered wheel odometry with the IMU, keeping drift to 2% of distance travelled despite wheel slip on loose soil.</li>
-          <li><b>Field-ready:</b> Docker for repeatable start-up on the rover, plus a mast status light that shows marshals the rover's state at a glance.</li>
-        </ul>
-        <div class="metric">→ Best German team and 17th worldwide at ERC 2026 — the team's first participation</div>
-        <div class="tags"><span class="tag-chip">ROS2</span><span class="tag-chip">Nav2</span><span class="tag-chip">Hybrid-A*</span><span class="tag-chip">Pure Pursuit</span><span class="tag-chip">EKF</span><span class="tag-chip">DBSCAN</span><span class="tag-chip">Docker</span><span class="tag-chip">micro-ROS</span></div>
-      </div>
-
-      <div class="card wide">
-        <div class="lead"><h3>★ HSM-Terra — Autonomous Mobile Robot for Agricultural Fields</h3><span class="period">12/25–Present</span></div>
-        <p>Project lead for an outdoor AMR competing in the Field Robot Event 2026. Full navigation stack: LiDAR/vision perception, EKF sensor fusion, RANSAC row detection, PID-tuned lane-keeping and turning control.</p>
-        <div class="demo-grid">
-          <div class="demo">
-            <video controls muted playsinline preload="metadata">
-              <source src="media/hsm-terra-row-navigation.mp4" type="video/mp4">
-            </video>
-            <div class="demo-label"><span>DEMO</span><span>Straight row navigation</span></div>
-          </div>
-          <div class="demo">
-            <video controls muted playsinline preload="metadata">
-              <source src="media/hsm-terra-curvy-row-navigation.mp4" type="video/mp4">
-            </video>
-            <div class="demo-label"><span>DEMO</span><span>Curvy row navigation</span></div>
-          </div>
-        </div>
-        <div class="metric">→ Outperformed 75%+ of competing teams, securing a top-ranking position despite hardware constraints</div>
-        <div class="tags"><span class="tag-chip">ROS2</span><span class="tag-chip">EKF</span><span class="tag-chip">RANSAC</span><span class="tag-chip">PID Control</span><span class="tag-chip">LiDAR</span></div>
-      </div>
-
-      <div class="card">
-        <div class="lead"><h3>F1TENTH — Autonomous Racing Vehicle</h3><span class="period">09/26–Present</span></div>
-        <p>Leading the autonomy for a 1:10-scale race car: knowing where it is, holding its line, and going fast without crashing.</p>
-        <ul class="tl-list">
-          <li><b>Localization:</b> LiDAR scan matching with a particle filter, which works indoors without GPS and doesn't drift when the wheels slip.</li>
-          <li><b>Control:</b> lane-keeping that centres the car between the walls, since small errors at racing speed end in a crash.</li>
-          <li><b>Simulation:</b> tuning in NVIDIA Isaac Sim before risking the real car; exploring reinforcement learning for the driving policy.</li>
-        </ul>
-        <div class="tags"><span class="tag-chip">ROS2</span><span class="tag-chip">Python</span><span class="tag-chip">Particle Filter</span><span class="tag-chip">LiDAR</span><span class="tag-chip">NVIDIA Isaac Sim</span></div>
-      </div>
 
       <div class="card">
         <div class="lead"><h3>Munch Mover — GPS-Based Autonomous Delivery Robot</h3><span class="period">01/24–07/24</span></div>
@@ -486,17 +800,668 @@
 </footer>
 
 <script>
-  // draw background grid dots
-  const dotsGroup = document.getElementById('dots');
-  const cols = 24, rows = 6.5, spacing = 1000/cols;
-  let dotsSvg = '';
-  for(let x=0; x<=cols; x++){
-    for(let y=0; y<=6; y++){
-      dotsSvg += `<circle class="grid-dot" cx="${x*spacing}" cy="${y*40}" r="1.4"/>`;
-    }
+/* G1.BAY — a stylised Unitree G1 walks to the chosen project's model, picks it up and presents it. */
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const FLOOR = 450, TABLE = 306, HOME = 450;
+  const STAND = FLOOR - 158;             // pelvis height when standing
+  const CROUCH = 10;                     // extra pelvis drop when gripping on the table
+    const ARM = [64, 60], LEG = [71, 71];
+
+  const MODELS = {
+    erc:   { bay: 110, halfW: 52, gy: -40, name: 'ERC · Mars rover',      code: 'LEAP_ONE_ROVER' },
+    terra: { bay: 270, halfW: 54, gy: -46, name: 'HSM-Terra',             code: 'GRASSHOPPER_26' },
+    hum:   { bay: 630, halfW: 60, gy: -16, name: 'Humanoid · sorting',     code: 'G1_SORT_TASK'   },
+    f1:    { bay: 790, halfW: 56, gy: -24, name: 'F1TENTH',                code: 'F1TENTH_CAR'    },
+  };
+  const ORDER = ['erc', 'terra', 'hum', 'f1'];
+
+  /* ---------- state ---------- */
+  const S = {
+    px: HOME, py: STAND,
+    feet: [{ x: HOME - 22, y: FLOOR }, { x: HOME + 22, y: FLOOR }],
+    grip: 0, blend: 0, target: null, held: null, holdY: 0, head: 0,
+    m: {},
+  };
+  ORDER.forEach(id => S.m[id] = { x: MODELS[id].bay, y: TABLE });
+
+  /* ---------- build SVG parts ---------- */
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const bodyL = $('g1-body'), armsL = $('g1-arms'), heldL = $('held-layer'), tableL = $('table-models'), slotsL = $('slots');
+
+  // limb = dark core + light shell, like the G1's covers over its actuators
+  const limb = (parent, w) => ({
+    core: el('line', { stroke: '#30353b', 'stroke-width': w, 'stroke-linecap': 'round' }, parent),
+    shell: el('line', { stroke: '#dde1e5', 'stroke-width': w - 6, 'stroke-linecap': 'round' }, parent),
+  });
+  const joint = (parent, r) => {
+    const g = el('g', {}, parent);
+    el('circle', { r, fill: '#9aa3ad' }, g);
+    el('circle', { r: r - 3, fill: '#3a4047' }, g);
+    return g;
+  };
+
+  // legs (behind the torso)
+  const legs = [0, 1].map(() => {
+    const g = el('g', {}, bodyL);
+    const L = { thigh: limb(g, 16), shin: limb(g, 14), knee: joint(g, 7) };
+    L.foot = el('path', { d: 'M -13 0 L 13 0 L 10 -9 L -10 -9 Z', fill: '#30353b' }, g);
+    return L;
+  });
+
+  // torso + head
+  const torso = el('g', {}, bodyL);
+  torso.innerHTML = `
+    <rect x="-20" y="-16" width="40" height="18" rx="5" fill="#474d55"/>
+    <path d="M -27 -2 L 27 -2 L 21 18 L -21 18 Z" fill="#d6dade" stroke="#9aa3ad"/>
+    <path d="M -29 -12 L -40 -92 Q -40 -104 -28 -106 L 28 -106 Q 40 -104 40 -92 L 29 -12 Z" fill="#31363c" stroke="rgba(236,227,207,.4)" stroke-width="1.2"/>
+    <path d="M -33 -97 L 33 -97 L 27 -52 Q 0 -42 -27 -52 Z" fill="#dfe3e7" stroke="#aab2ba"/>
+    <path d="M -20 -38 L 20 -38 L 17 -20 L -17 -20 Z" fill="#3d434a"/>
+    <circle cx="0" cy="-74" r="5" fill="#c4cbd2"/>
+    <rect x="-7" y="-120" width="14" height="16" rx="3" fill="#2a2e33"/>`;
+  const head = el('g', {}, torso);
+  head.innerHTML = `
+    <rect x="-22" y="-164" width="44" height="48" rx="19" fill="#2a2e33" stroke="rgba(236,227,207,.45)" stroke-width="1.2"/>
+    <path d="M -18 -150 Q 0 -168 18 -150" fill="none" stroke="#5b6570" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-24" y="-146" width="5" height="14" rx="2" fill="#9aa3ad"/>
+    <rect x="19" y="-146" width="5" height="14" rx="2" fill="#9aa3ad"/>`;
+  const face = el('g', {}, head);
+  el('rect', { class: 'visor', x: -13, y: -141, width: 26, height: 5, rx: 2.5 }, face);
+  [-1, 1].forEach(s => el('circle', { cx: s * 46, cy: -98, r: 11, fill: '#9aa3ad' }, torso));
+  [-1, 1].forEach(s => el('circle', { cx: s * 46, cy: -98, r: 6, fill: '#3a4047' }, torso));
+
+  // arms + Dex3 hands (in front of a carried model)
+  const arms = [0, 1].map(() => {
+    const g = el('g', {}, armsL);
+    const A = { upper: limb(g, 15), fore: limb(g, 13), elbow: joint(g, 7) };
+    A.hand = el('g', {}, g);
+    el('rect', { x: -7, y: -2, width: 14, height: 13, rx: 4, fill: '#3a4047' }, A.hand);
+    A.f = [-4.5, 0, 4.5].map(x => {
+      const f = el('g', {}, A.hand);
+      el('line', { x1: 0, y1: 0, x2: 0, y2: x ? 10 : 8, stroke: '#30353b', 'stroke-width': 3.6, 'stroke-linecap': 'round' }, f);
+      f._x = x; return f;
+    });
+    return A;
+  });
+
+  // models on the table + clickable slots
+  const modelEls = {}, slotEls = {};
+  ORDER.forEach(id => {
+    const g = el('g', { class: 'model' }, tableL);
+    el('use', { href: '#mdl-' + id }, g);
+    modelEls[id] = g;
+
+    const x = MODELS[id].bay;
+    const s = el('g', { class: 'slot', tabindex: 0, role: 'button', 'aria-label': 'Show project: ' + MODELS[id].name, 'data-id': id }, slotsL);
+    el('rect', { class: 'slot-hit', x: x - 72, y: 180, width: 144, height: 176 }, s);
+    el('rect', { class: 'slot-mark', x: x - 66, y: 186, width: 132, height: 118, rx: 3 }, s);
+    const t = el('text', { class: 'slot-label', x, y: 338, 'text-anchor': 'middle' }, s);
+    t.textContent = MODELS[id].name.toUpperCase();
+    slotEls[id] = s;
+  });
+  // slots sit under the models so models stay visible, but the hit area covers them
+  slotsL.parentNode.appendChild(slotsL);
+
+  /* ---------- kinematics ---------- */
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const P = (x, y) => ({ x, y });
+  // two-link IK; picks the elbow/knee that bends outward (side = -1 left, +1 right).
+  // In this front view the joints really bend toward the viewer, so the sideways
+  // offset is scaled by `fore` (foreshortening) instead of splaying the limb.
+  function ik(a, b, l1, l2, side, fore) {
+    const dx = b.x - a.x, dy = b.y - a.y, raw = Math.hypot(dx, dy) || 1;
+    const d = Math.min(Math.max(raw, Math.abs(l1 - l2) + 0.01), l1 + l2 - 0.01);
+    const ux = dx / raw, uy = dy / raw;
+    const along = (l1 * l1 + d * d - l2 * l2) / (2 * d);
+    const out = Math.sqrt(Math.max(0, l1 * l1 - along * along)) * fore;
+    // perpendicular pointing away from the body
+    let nx = -uy, ny = ux;
+    if (nx * side < 0) { nx = -nx; ny = -ny; }
+    const e = P(a.x + ux * along + nx * out, a.y + uy * along + ny * out);
+    const end = P(a.x + ux * d, a.y + uy * d);
+    return { e, end, ang: Math.atan2(end.y - e.y, end.x - e.x) };
   }
-  dotsGroup.innerHTML = dotsSvg;
+  const line = (L, a, b) => {
+    for (const k of ['core', 'shell']) {
+      L[k].setAttribute('x1', a.x); L[k].setAttribute('y1', a.y);
+      L[k].setAttribute('x2', b.x); L[k].setAttribute('y2', b.y);
+    }
+  };
+  const place = (g, x, y) => g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+  const modelPos = id => S.held === id ? P(S.px, S.py + S.holdY) : S.m[id];
+
+  function render() {
+    const { px, py } = S;
+    place(torso, px, py);
+    face.setAttribute('transform', `translate(${(S.head * 5).toFixed(2)} 0)`);
+
+    legs.forEach((L, i) => {
+      const side = i ? 1 : -1;
+      const hip = P(px + side * 16, py + 12), ank = P(S.feet[i].x, S.feet[i].y - 11);
+      const k = ik(hip, ank, LEG[0], LEG[1], side, 0.3);
+      line(L.thigh, hip, k.e); line(L.shin, k.e, k.end);
+      place(L.knee, k.e.x, k.e.y); place(L.foot, S.feet[i].x, S.feet[i].y);
+    });
+
+    const tgt = S.target ? modelPos(S.target) : null;
+    arms.forEach((A, i) => {
+      const side = i ? 1 : -1;
+      const sh = P(px + side * 46, py - 98);
+      const rest = P(px + side * 57, py + 8);
+      let w = rest;
+      if (tgt) {
+        const m = MODELS[S.target];
+        w = P(lerp(rest.x, tgt.x + side * (m.halfW + 13), S.blend), lerp(rest.y, tgt.y + m.gy - 6, S.blend));
+      }
+      const k = ik(sh, w, ARM[0], ARM[1], side, 0.5);
+      line(A.upper, sh, k.e); line(A.fore, k.e, k.end);
+      place(A.elbow, k.e.x, k.e.y);
+      // hand turns from "hanging" to "fingers pointing at the model" as it reaches
+      const hang = k.ang * 180 / Math.PI - 90;
+      const grab = side > 0 ? 90 : -90;
+      const rot = lerp(hang, grab, S.blend);
+      A.hand.setAttribute('transform', `translate(${k.end.x.toFixed(2)} ${k.end.y.toFixed(2)}) rotate(${rot.toFixed(2)})`);
+      // Dex3: fingers spread when open, close up and shorten (curl) when gripping
+      const spread = lerp(22, 5, S.grip), curl = lerp(1, 0.72, S.grip);
+      A.f.forEach(f => f.setAttribute('transform',
+        `translate(${f._x} 10) rotate(${(-Math.sign(f._x) * spread).toFixed(2)}) scale(1 ${curl.toFixed(3)})`));
+    });
+
+    ORDER.forEach(id => { const p = modelPos(id); place(modelEls[id], p.x, p.y); });
+  }
+
+  /* ---------- animation helpers ---------- */
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const tween = (ms, fn, e = ease) => new Promise(res => {
+    if (reduce || ms <= 0) { fn(1); render(); return res(); }
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / ms);
+      fn(e(t)); render();
+      t < 1 ? requestAnimationFrame(step) : res();
+    };
+    requestAnimationFrame(step);
+  });
+  const log = (msg, state) => { $('bay-log').textContent = msg; if (state) $('bay-state').textContent = state; };
+
+  async function walkTo(x) {
+    const x0 = S.px, d = x - x0;
+    if (Math.abs(d) < 2) return;
+    const dir = Math.sign(d), n = Math.max(2, Math.ceil(Math.abs(d) / 58)), s = d / n;
+    const lead = dir > 0 ? 1 : 0, off = [-22, 22];
+    const h0 = S.head; await tween(140, t => S.head = lerp(h0, dir, t));
+    for (let i = 1; i <= n; i++) {
+      const c = x0 + s * i;
+      for (const [f, p1] of [[lead, c - s / 2], [1 - lead, c]]) {
+        const fx0 = S.feet[f].x, fx1 = c + off[f], p0 = S.px, y0 = S.py;
+        await tween(135, t => {
+          S.feet[f].x = lerp(fx0, fx1, t);
+          S.feet[f].y = FLOOR - Math.sin(Math.PI * t) * 11;
+          S.px = lerp(p0, p1, t);
+          S.py = lerp(y0, STAND, t) - Math.sin(Math.PI * t) * 3;
+        }, t => t);
+      }
+    }
+    await tween(160, t => S.head = lerp(dir, 0, t));
+  }
+
+  async function pick(id) {
+    S.target = id;
+    log(`reach(${MODELS[id].code}) · IK both arms`, 'reaching');
+    await tween(420, t => { S.blend = t; S.py = STAND + CROUCH * t; });
+    log(`grip(${MODELS[id].code}) · Dex3 pinch`, 'gripping');
+    await tween(240, t => S.grip = t);
+    S.held = id; S.holdY = S.m[id].y - S.py;
+    heldL.appendChild(modelEls[id]);
+    log(`lift(${MODELS[id].code})`, 'lifting');
+    const h0 = S.holdY;
+    const carry = -98 + 70 + 6 - MODELS[id].gy;   // wrists ~70px under the shoulders
+    await tween(420, t => { S.py = STAND + CROUCH * (1 - t); S.holdY = lerp(h0, Math.min(carry, TABLE - 24 - STAND), t); });
+  }
+
+  async function putBack(id) {
+    log(`return(${MODELS[id].code}) → table`, 'placing');
+    const h0 = S.holdY;
+    await tween(380, t => { S.py = STAND + CROUCH * t; S.holdY = lerp(h0, TABLE - (STAND + CROUCH), t); });
+    S.m[id] = P(S.px, TABLE);
+    S.held = null; tableL.appendChild(modelEls[id]);
+    await tween(200, t => S.grip = 1 - t);
+    await tween(360, t => { S.blend = 1 - t; S.py = STAND + CROUCH * (1 - t); });
+    S.target = null;
+  }
+
+  /* ---------- sequencing ---------- */
+  let want = null, busy = false, started = false;
+  async function run() {
+    if (busy || !started) return;
+    busy = true;
+    while (want && want !== S.held) {
+      $('scan').classList.remove('show');
+      if (S.held) {
+        log(`walk → slot(${MODELS[S.held].code})`, 'walking');
+        await walkTo(MODELS[S.held].bay);
+        await putBack(S.held);
+      }
+      const id = want;
+      log(`walk → slot(${MODELS[id].code})`, 'walking');
+      await walkTo(MODELS[id].bay);
+      if (want !== id) continue;           // user changed their mind mid-walk
+      await pick(id);
+      log(`walk → present`, 'walking');
+      await walkTo(HOME);
+      $('scan-label').textContent = 'MODEL: ' + MODELS[id].code;
+      $('scan').classList.add('show');
+      log(`present(${MODELS[id].code}) ✓`, 'presenting');
+    }
+    busy = false;
+  }
+
+  /* ---------- tabs, panels, slots ---------- */
+  const tabs = [...document.querySelectorAll('.bay-tab')];
+  function choose(id, focus) {
+    tabs.forEach(t => {
+      const on = t.dataset.id === id;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    ORDER.forEach(k => {
+      const p = $('panel-' + k);
+      p.hidden = k !== id;
+      if (k !== id) p.querySelectorAll('video').forEach(v => v.pause());
+      else if (!reduce) p.querySelectorAll('video.auto').forEach(v => { v.preload = 'auto'; v.play().catch(() => {}); });
+      slotEls[k].classList.toggle('on', k === id);
+    });
+    want = id; run();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => choose(t.dataset.id));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!k) return;
+      e.preventDefault();
+      choose(tabs[(i + k + tabs.length) % tabs.length].dataset.id, true);
+    });
+  });
+  Object.entries(slotEls).forEach(([id, s]) => {
+    s.addEventListener('click', () => choose(id));
+    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(id); } });
+  });
+
+  // YouTube: load the player only when asked
+  document.querySelectorAll('.yt').forEach(b => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label').replace('Play video: ', '');
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    const box = document.createElement('div');
+    box.className = 'yt';
+    box.appendChild(f);
+    b.replaceWith(box);
+  }, { once: true }));
+
+  if (reduce) document.querySelectorAll('video.auto').forEach(v => v.controls = true);
+  render();
+  choose('erc');
+  // start the robot once the bay is on screen
+  const io = new IntersectionObserver(es => {
+    if (es.some(e => e.isIntersecting)) { started = true; io.disconnect(); setTimeout(run, 350); }
+  }, { threshold: 0.35 });
+  io.observe($('stage'));
+})();
 </script>
 
+<script>
+/* Pixel-art deep space: a black hole with a lensed accretion disk, a Dyson sphere under
+   construction, a wormhole showing another galaxy, and robots at work on an alien planet. */
+(() => {
+  const cv = document.getElementById('bgfx'), g = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PX = 4;                                   // one art pixel = 4 screen pixels
+  const R = (a, b) => a + Math.random() * (b - a);
+  const RI = (a, b) => Math.floor(R(a, b + 1));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const off = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return [c, c.getContext('2d')]; };
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  function vnoise(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  // 4x4 Bayer matrix for ordered dithering
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16);
+  const dither = (x, y) => BAYER[(y & 3) * 4 + (x & 3)];
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  // accretion-disk heat ramp, quantised for a pixel-art look
+  const HEAT = ['#2a0b06', '#5c1a08', '#a63b0f', '#e2701e', '#ffb054', '#ffe0a0', '#fff8ea'].map(hex);
+  const heat = (v, x, y) => HEAT[clamp(Math.floor(v * (HEAT.length - 1) + dither(x, y) * .999), 0, HEAT.length - 1)];
+
+  let W, H, S, sky, ground, stars, surfY, bh, dy, wh, rovers, rig, dish, pads, flyers = [], nextFly = 0;
+
+  function build() {
+    W = Math.ceil(innerWidth / PX); H = Math.ceil(innerHeight / PX);
+    cv.width = W; cv.height = H;
+    S = Math.min(W, H);
+
+    /* --- sky: deep gradient + dithered nebula + static stars --- */
+    let c; [sky, c] = off(W, H);
+    const img = c.createImageData(W, H), d = img.data;
+    const top = hex('#03040a'), bot = hex('#0b0d22'), neb1 = hex('#3a1450'), neb2 = hex('#0f3d52');
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4, t = y / H;
+      let col = top.map((v, k) => v + (bot[k] - v) * t);
+      const n = vnoise(x / 38, y / 38) * .6 + vnoise(x / 13, y / 13) * .4;
+      const band = Math.exp(-Math.pow((y / H - .35 - (x / W) * .25) * 3.2, 2));   // diagonal nebula band
+      const lvl = n * band;
+      if (lvl > .42 + dither(x, y) * .18) col = col.map((v, k) => v + (neb1[k] - v) * .45);
+      if (lvl > .55 + dither(x, y) * .15) col = col.map((v, k) => v + (neb2[k] - v) * .35);
+      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+    }
+    c.putImageData(img, 0, 0);
+    for (let k = 0; k < W * H / 60; k++) {
+      c.fillStyle = ['#2c3350', '#3b4466', '#55608a'][RI(0, 2)];
+      c.fillRect(RI(0, W), RI(0, H), 1, 1);
+    }
+    // a small ringed planet far away
+    const px = Math.round(W * .36), py = Math.round(H * .12), pr = Math.max(3, Math.round(S * .025));
+    for (let y = -pr; y <= pr; y++) for (let x = -pr; x <= pr; x++) if (x * x + y * y <= pr * pr) {
+      c.fillStyle = (x + y > pr * .4) ? '#3c2f52' : ((y + pr) % 3 ? '#7d5f8f' : '#8f73a0');
+      c.fillRect(px + x, py + y, 1, 1);
+    }
+    c.fillStyle = '#b9a6c9';
+    for (let x = -pr * 2; x <= pr * 2; x++) { const yy = Math.round(x * .25); if (!(Math.abs(x) < pr && yy < 0 + 1 && x * x + yy * yy < pr * pr && x < 0)) c.fillRect(px + x, py + yy, 1, 1); }
+
+    stars = Array.from({ length: Math.round(W * H / 170) }, () => ({ x: RI(0, W), y: RI(0, H), p: R(0, 6.28), s: R(.5, 2), big: Math.random() < .08, col: ['#ffffff', '#cfe0ff', '#ffe6c4', '#bfefff'][RI(0, 3)] }));
+
+    /* --- alien planet surface --- */
+    let k; [ground, k] = off(W, H);
+    const y0 = H - Math.max(16, Math.round(H * .14));
+    surfY = x => Math.round(y0 + Math.pow((x - W / 2) / (W / 2), 2) * 4);
+    // distant ridge silhouette
+    let ry = y0 - 6;
+    for (let x = 0; x < W; x++) {
+      ry = clamp(ry + RI(-1, 1) + (Math.random() < .04 ? RI(-3, 3) : 0), y0 - 14, y0 - 2);
+      k.fillStyle = '#140d1f'; k.fillRect(x, ry, 1, surfY(x) - ry);
+    }
+    // atmosphere glow on the horizon
+    for (let x = 0; x < W; x++) { k.fillStyle = 'rgba(111,227,255,.16)'; k.fillRect(x, surfY(x) - 1, 1, 1); }
+    const soil = ['#3a1f26', '#30192a', '#271427', '#1d1022'].map(hex);
+    const gi = k.getImageData(0, 0, W, H), gd = gi.data;
+    for (let x = 0; x < W; x++) for (let y = surfY(x); y < H; y++) {
+      const t = (y - surfY(x)) / (H - y0 + 4), n = vnoise(x / 9, y / 4);
+      const idx = clamp(Math.floor(t * 3 + n * 1.2 + dither(x, y) * .8), 0, 3);
+      const i = (y * W + x) * 4, col = soil[idx];
+      gd[i] = col[0]; gd[i + 1] = col[1]; gd[i + 2] = col[2]; gd[i + 3] = 255;
+    }
+    k.putImageData(gi, 0, 0);
+    for (let x = 0; x < W; x++) { k.fillStyle = '#6b3a3a'; k.fillRect(x, surfY(x), 1, 1); }  // lit rim
+    // craters
+    for (let n = 0; n < Math.round(W / 22); n++) {
+      const cx = RI(4, W - 4), cy = surfY(cx) + RI(4, H - y0 - 3), rw = RI(3, 7);
+      for (let x = -rw; x <= rw; x++) {
+        const hh = Math.round(Math.sqrt(1 - (x / rw) ** 2) * rw * .35);
+        k.fillStyle = '#150b18'; k.fillRect(cx + x, cy - hh + 1, 1, hh * 2);
+        k.fillStyle = '#5a3036'; k.fillRect(cx + x, cy + hh, 1, 1);
+      }
+    }
+    // structures: habitat domes, solar arrays, comm dish, landing pads
+    const place = f => Math.round(W * f);
+    pads = [];
+    const dome = (cx, r) => {
+      const sy = surfY(cx);
+      for (let y = 0; y <= r; y++) {
+        const hw = Math.round(Math.sqrt(r * r - y * y));
+        k.fillStyle = y % 3 === 0 ? '#5c7aa0' : '#2c3d5c'; k.fillRect(cx - hw, sy - y, hw * 2 + 1, 1);
+      }
+      k.fillStyle = '#9fd8ff'; k.fillRect(cx - Math.round(r * .4), sy - Math.round(r * .55), 1, 1);
+      for (let x = -r + 2; x < r - 1; x += 3) { k.fillStyle = '#ffcf7a'; k.fillRect(cx + x, sy - 1, 1, 1); }
+    };
+    const solar = (x0, n) => {
+      for (let i = 0; i < n; i++) {
+        const x = x0 + i * 5, sy = surfY(x);
+        k.fillStyle = '#4b5570'; k.fillRect(x + 2, sy - 3, 1, 3);
+        k.fillStyle = '#1f4f8f'; k.fillRect(x, sy - 5, 4, 2);
+        k.fillStyle = '#4fa3ff'; k.fillRect(x, sy - 5, 4, 1);
+      }
+    };
+    if (W > 120) { dome(place(.18), 7); dome(place(.24), 4); solar(place(.5), 5); dome(place(.88), 5); }
+    else { dome(place(.2), 5); solar(place(.55), 3); }
+    dish = { x: place(W > 120 ? .7 : .85), t0: 0 };
+    { const x = dish.x, sy = surfY(x);
+      k.fillStyle = '#4b5570'; k.fillRect(x, sy - 6, 1, 6); k.fillRect(x - 1, sy - 1, 3, 1);
+      k.fillStyle = '#c9d3e6'; k.fillRect(x - 4, sy - 9, 1, 1); k.fillRect(x - 3, sy - 8, 1, 1); k.fillRect(x - 2, sy - 7, 4, 1); k.fillRect(x + 2, sy - 8, 1, 1); k.fillRect(x + 3, sy - 9, 1, 1);
+      k.fillRect(x, sy - 11, 1, 3); dish.y = sy - 12; }
+    [place(.4), place(.43), place(.46)].forEach(x => pads.push({ x, y: surfY(x) - 1 }));
+    rig = { x: place(W > 120 ? .32 : .4) };
+    rig.y = surfY(rig.x);
+    rovers = Array.from({ length: W > 120 ? 3 : 2 }, (_, i) => ({ x: R(0, W), sp: R(1.2, 2.4) * (i % 2 ? -1 : 1), ph: R(0, 6) }));
+
+    /* --- celestial objects (positions scale with the screen) --- */
+    bh = { cx: Math.round(W * (W > 160 ? .8 : .72)), cy: Math.round(H * .22), rs: Math.max(5, Math.round(S * .055)) };
+    bh.hw = Math.ceil(bh.rs * 3.8); bh.hh = Math.ceil(bh.rs * 1.9);
+    [bh.c, bh.g] = off(bh.hw * 2, bh.hh * 2); bh.img = bh.g.createImageData(bh.hw * 2, bh.hh * 2);
+    dy = { cx: Math.round(W * (W > 160 ? .6 : .25)), cy: Math.round(H * (W > 160 ? .5 : .45)), r: Math.max(6, Math.round(S * .065)) };
+    dy.hw = dy.r + 4; [dy.c, dy.g] = off(dy.hw * 2, dy.hw * 2); dy.img = dy.g.createImageData(dy.hw * 2, dy.hw * 2);
+    dy.bots = Array.from({ length: 5 }, (_, i) => ({ a: i * 1.26, sp: R(.3, .6), tilt: R(-.6, .6), rr: R(1.25, 1.5) }));
+    wh = { cx: Math.round(W * .1), cy: Math.round(H * .62), r: Math.max(5, Math.round(S * .05)) };
+    wh.hw = Math.ceil(wh.r * 1.5); [wh.c, wh.g] = off(wh.hw * 2, wh.hw * 2); wh.img = wh.g.createImageData(wh.hw * 2, wh.hw * 2);
+  }
+
+  /* black hole: shadow, photon ring, edge-on disk in front, lensed image of the far disk above and below */
+  function drawBlackHole(t) {
+    const { rs, hw, hh, img } = bh, d = img.data;
+    for (let y = 0; y < hh * 2; y++) for (let x = 0; x < hw * 2; x++) {
+      const X = (x - hw + .5) / rs, Y = (y - hh + .5) / rs, r = Math.hypot(X, Y), i = (y * hw * 2 + x) * 4;
+      let col = null, a = 255;
+      const band = .09 + .035 * Math.abs(X);
+      if (Math.abs(Y) < band && Math.abs(X) < 3.6) {
+        // front disk: hotter inside, Doppler-brighter on the approaching (left) side, streaky turbulence
+        const rr = Math.max(Math.abs(X), .9), temp = 1 - (rr - 1) / 2.8;
+        const streak = .75 + .25 * Math.sin(rr * 11 - t * 3.2 / rr + (Y > 0 ? 1 : 0));
+        const dop = 1 + .32 * (X < 0 ? 1 : -1);
+        const edge = 1 - Math.abs(Y) / band * .5;
+        col = heat(clamp(temp * streak * dop * edge, 0, 1), x, y);
+      } else if (r < 1) {
+        col = [0, 0, 0];
+      } else if (r < 1.055) {
+        col = HEAT[5];                                              // thin photon ring
+      } else if (r < 1.7) {
+        // lensed far side of the disk: a broad arc over the top, a thinner one underneath,
+        // pinched to a hairline at the sides where it meets the edge-on disk
+        const ang = Math.atan2(Y, X), vert = Math.pow(Math.abs(Math.sin(ang)), 1.6);
+        const width = .05 + (Y < 0 ? .4 : .24) * vert;
+        const prof = 1 - Math.abs(r - 1.08 - width * .9) / width;
+        const streak = .72 + .28 * Math.sin(ang * 11 + t * 1.6 + r * 6);
+        const dop = 1 + .3 * (X < 0 ? 1 : -1) * Math.abs(Math.cos(ang));
+        const v = prof * (.25 + .75 * vert) * streak * dop;
+        if (v > .1) col = heat(clamp(v, 0, 1), x, y);
+        else { a = 0; }
+      } else a = 0;
+      if (a === 0 || !col) {
+        // faint warm haze along the disk plane, dithered so it has no hard edges
+        const hz = Math.max(0, 1 - Math.abs(Y) / .55) * Math.max(0, 1 - Math.abs(X) / 3.8);
+        col = [255, 150, 60]; a = hz > dither(x, y) * .9 ? Math.round(hz * 34) : 0;
+      }
+      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = a;
+    }
+    bh.g.putImageData(img, 0, 0);
+    g.drawImage(bh.c, bh.cx - hw, bh.cy - hh);
+  }
+
+  /* Dyson sphere: a star seen through a rotating lattice of panels, some bays still open */
+  const PANEL = hex('#1b2848'), PANEL_L = hex('#33508a'), STRUT = hex('#8a96b8'), STAR = hex('#fff1c2'), STAR2 = hex('#ffb24a');
+  function drawDyson(t) {
+    const { r, hw, img } = dy, d = img.data, rot = t * .12, step = Math.PI / 7;
+    for (let y = 0; y < hw * 2; y++) for (let x = 0; x < hw * 2; x++) {
+      const X = x - hw + .5, Y = y - hw + .5, q = X * X + Y * Y, i = (y * hw * 2 + x) * 4;
+      let col = null, a = 255;
+      if (q <= r * r) {
+        const Z = Math.sqrt(r * r - q);
+        const lon = Math.atan2(X, Z) + rot, lat = Math.asin(clamp(Y / r, -1, 1));
+        const fl = (lon / step) - Math.floor(lon / step), fb = ((lat + Math.PI / 2) / step) % 1;
+        const ki = Math.floor(lon / step), li = Math.floor((lat + Math.PI / 2) / step);
+        const built = hash(((ki % 14) + 14) % 14, li) < .72;
+        const building = !built && hash(li, ((ki % 14) + 14) % 14) < .35 && Math.sin(t * 4 + ki) > .5;
+        if (fl < .14 || fb < .14) col = STRUT;
+        else if (built || building) {
+          const light = clamp((Z / r) * .8 + (-X / r) * .3, 0, 1);
+          col = light + dither(x, y) * .25 > .75 ? PANEL_L : PANEL;
+          if (building) col = hex('#6fe3ff');
+          else if (hash(x + ki, y + li) < .04) col = hex('#6fe3ff');
+        } else {
+          col = (q < (r * .55) ** 2) ? STAR : STAR2;                  // star shining through the gap
+        }
+      } else if (q <= (r + 3) ** 2) {
+        col = STAR2; a = 40 * (1 - (Math.sqrt(q) - r) / 3) + (dither(x, y) > .5 ? 25 : 0);
+      } else a = 0;
+      if (!col) col = [0, 0, 0];
+      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = a;
+    }
+    // construction drones: drawn behind or in front of the sphere depending on their orbit
+    const front = [];
+    for (const b of dy.bots) {
+      const ang = b.a + t * b.sp, ox = Math.cos(ang) * r * b.rr, oy = Math.sin(ang) * r * b.rr * b.tilt, z = Math.sin(ang);
+      const bx = Math.round(ox + hw), by = Math.round(oy + hw);
+      if (z < 0 && ox * ox + oy * oy < r * r) continue;
+      front.push([bx, by]);
+    }
+    dy.g.putImageData(img, 0, 0);
+    dy.g.fillStyle = '#6fe3ff';
+    front.forEach(([bx, by]) => dy.g.fillRect(bx, by, 1, 1));
+    g.drawImage(dy.c, dy.cx - hw, dy.cy - hw);
+  }
+
+  /* wormhole: a sphere showing a swirled view of another galaxy, with a lensing ring */
+  function drawWormhole(t) {
+    const { r, hw, img } = wh, d = img.data;
+    for (let y = 0; y < hw * 2; y++) for (let x = 0; x < hw * 2; x++) {
+      const X = x - hw + .5, Y = y - hw + .5, q = Math.hypot(X, Y) / r, i = (y * hw * 2 + x) * 4;
+      let col = [0, 0, 0], a = 0;
+      if (q < .9) {
+        const rad = Math.sqrt(q), ang = Math.atan2(Y, X) + (1 - q) * 3.2 + t * .25;
+        const arms = Math.max(0, Math.sin(2 * ang - rad * 9));
+        let v = Math.exp(-rad * 3.2) * 1.1 + arms * Math.exp(-rad * 1.6) * .55;
+        if (hash(Math.round(ang * 30), Math.round(rad * 40)) > .985) v += .7;
+        const lv = clamp(Math.floor((v + dither(x, y) * .25) * 4), 0, 4);
+        col = [hex('#0a0c24'), hex('#2a2a6e'), hex('#6a5bc4'), hex('#b8c8ff'), hex('#ffffff')][lv]; a = 255;
+      } else if (q < 1.02) {
+        col = hex(Math.sin(Math.atan2(Y, X) * 3 + t * 2) > 0 ? '#e6f6ff' : '#8fd8ff'); a = 255;      // Einstein ring
+      } else if (q < 1.45) {
+        col = hex('#6fe3ff'); a = (1.45 - q) / .43 * 70 * (dither(x, y) > .4 ? 1 : .4);
+      }
+      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = a;
+    }
+    wh.g.putImageData(img, 0, 0);
+    g.drawImage(wh.c, wh.cx - hw, wh.cy - hw);
+  }
+
+  /* sprites */
+  const ROVER = ['....m....', '....m....', '.bbbbbbb.', 'pbbbbbbbp', '.w.w.w.w.'];
+  const SAT = ['ss.....ss', 'ssgggggss', 'ss.....ss'];
+  const DRONE = ['ww...ww', '.bbbbb.', '..beb..'];
+  function sprite(rows, x, y, pal, t) {
+    rows.forEach((row, ry) => [...row].forEach((ch, rx) => {
+      if (ch === '.') return;
+      let c = pal[ch]; if (typeof c === 'function') c = c(t, rx); if (!c) return;
+      g.fillStyle = c; g.fillRect(Math.round(x) + rx, Math.round(y) + ry, 1, 1);
+    }));
+  }
+  const roverPal = { m: (t, rx) => '#9aa6c0', b: '#d9dee8', p: '#4fa3ff', w: (t, rx) => ((rx + Math.floor(t * 6)) % 2 ? '#1a1c26' : '#555a6e') };
+  const satPal = { s: '#3f7fd8', g: '#e8c46a' };
+  const dronePal = { w: (t) => (Math.sin(t * 40) > 0 ? '#9aa6c0' : null), b: '#5d6680', e: (t) => (Math.sin(t * 5) > 0 ? '#ff5a5a' : '#6fe3ff') };
+
+  let last = 0;
+  function frame(now) {
+    const t = now / 1000, dt = Math.min(.1, (now - last) / 1000 || 0); last = now;
+    g.drawImage(sky, 0, 0);
+    for (const s of stars) {
+      const a = .3 + .7 * Math.abs(Math.sin(t * s.s * .6 + s.p));
+      g.globalAlpha = a; g.fillStyle = s.col; g.fillRect(s.x, s.y, 1, 1);
+      if (s.big && a > .85) { g.globalAlpha = a * .4; g.fillRect(s.x - 1, s.y, 3, 1); g.fillRect(s.x, s.y - 1, 1, 3); }
+    }
+    g.globalAlpha = 1;
+
+    drawWormhole(t);
+    drawDyson(t);
+    drawBlackHole(t);
+
+    // satellites and drones crossing the sky
+    if (!reduce) {
+      if (now > nextFly && flyers.length < 3) {
+        const kind = RI(0, 2), dir = Math.random() < .5 ? 1 : -1;
+        flyers.push({ kind, dir, x: dir > 0 ? -10 : W + 10, y: R(H * .05, H * .55), sp: kind === 2 ? R(14, 24) : R(4, 8), ph: R(0, 6) });
+        nextFly = now + R(3500, 9000);
+      }
+      flyers = flyers.filter(f => f.x > -14 && f.x < W + 14);
+      for (const f of flyers) {
+        f.x += f.dir * f.sp * dt;
+        if (f.kind === 2) {                                   // shooting comet
+          for (let j = 0; j < 8; j++) { g.fillStyle = `rgba(200,240,255,${(1 - j / 8) * .9})`; g.fillRect(Math.round(f.x - f.dir * j), Math.round(f.y + j * .3), 1, 1); }
+        } else sprite(f.kind ? SAT : DRONE, f.x, f.y + Math.sin(t + f.ph) * 1.5, f.kind ? satPal : dronePal, t);
+      }
+    }
+
+    g.drawImage(ground, 0, 0);
+
+    // comm dish: signal rings rising
+    const ph = (t * .6) % 1;
+    for (let j = 0; j < 3; j++) {
+      const p = (ph + j / 3) % 1, rr = Math.round(2 + p * 12);
+      g.fillStyle = `rgba(111,227,255,${(1 - p) * .8})`;
+      for (let x = -rr; x <= rr; x++) { const yy = Math.round(Math.sqrt(Math.max(0, rr * rr - x * x)) * .45); g.fillRect(dish.x + x, dish.y - yy, 1, 1); }
+    }
+    // landing pad lights chase
+    pads.forEach((p, i) => { g.fillStyle = Math.floor(t * 3) % pads.length === i ? '#ffb054' : '#4a2a1a'; g.fillRect(p.x, p.y, 1, 1); });
+
+    // mining rig with a robotic arm and drill
+    { const { x, y } = rig;
+      g.fillStyle = '#4b5570'; g.fillRect(x - 3, y - 2, 7, 2); g.fillRect(x, y - 10, 1, 8);
+      g.fillStyle = '#d9dee8'; g.fillRect(x - 1, y - 11, 3, 2);
+      const a1 = -.6 + Math.sin(t * .9) * .35, l1 = 6, l2 = 6;
+      const ex = x + Math.cos(a1) * l1, ey = y - 10 + Math.sin(a1) * l1 * -1;
+      const a2 = a1 - 1.9 + Math.sin(t * .9 + 1) * .3;
+      const hx = ex + Math.cos(a2) * l2, hy = ey - Math.sin(a2) * l2;
+      g.fillStyle = '#e2701e';
+      for (let s = 0; s <= 1; s += .12) { g.fillRect(Math.round(x + (ex - x) * s), Math.round(y - 10 + (ey - y + 10) * s), 1, 1); g.fillRect(Math.round(ex + (hx - ex) * s), Math.round(ey + (hy - ey) * s), 1, 1); }
+      if (Math.sin(t * 20) > 0) { g.fillStyle = '#fff1a8'; g.fillRect(Math.round(hx), Math.round(hy) + 1, 1, 1); }
+      g.fillStyle = Math.sin(t * 3) > 0 ? '#ff5a5a' : '#5a1a1a'; g.fillRect(x, y - 12, 1, 1);
+    }
+
+    // rovers driving over the terrain
+    for (const r of rovers) {
+      if (!reduce) r.x += r.sp * dt;
+      if (r.x > W + 10) r.x = -10; if (r.x < -10) r.x = W + 10;
+      const sx = Math.round(r.x), sy = surfY(clamp(sx + 4, 0, W - 1)) - 5;
+      sprite(ROVER, sx, sy, roverPal, t * Math.sign(r.sp));
+      if (Math.sin(t * 2.5 + r.ph) > .6) { g.fillStyle = '#6fe3ff'; g.fillRect(sx + 4, sy - 1, 1, 1); }
+    }
+  }
+
+  let rafId, lastDraw = 0;
+  function loop(now) {
+    rafId = requestAnimationFrame(loop);
+    if (now - lastDraw < 1000 / 24) return;      // a calm 24 fps suits pixel art
+    lastDraw = now; frame(now);
+  }
+  let rs;
+  addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { build(); frame(performance.now()); }, 150); });
+  document.addEventListener('visibilitychange', () => {
+    if (reduce) return;
+    if (document.hidden) cancelAnimationFrame(rafId); else { last = performance.now(); rafId = requestAnimationFrame(loop); }
+  });
+  build();
+  if (reduce) frame(8000); else { nextFly = performance.now() + 1500; rafId = requestAnimationFrame(loop); }
+})();
+</script>
 </body>
 </html>
