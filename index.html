@@ -256,7 +256,7 @@
   /* ===== DEEP-SPACE PIXEL THEME ===== */
   canvas#bgfx{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;image-rendering:pixelated;image-rendering:crisp-edges;display:block;}
   body{background:var(--bg);}
-  h1{font-weight:700;letter-spacing:.03em;text-shadow:0 0 28px rgba(242,161,74,.28);}
+  h1{font-weight:700;letter-spacing:.03em;text-shadow:0 0 28px color-mix(in srgb,var(--blue) 28%,transparent);}
   h1,.sectionhead h2,.contact-box h2{color:#f4f7fc;}
   .sectionhead h2,.contact-box h2,.tl-role,.card h3,.proj-panel h3,.edu-card .school{letter-spacing:.02em;}
   .role{font-family:var(--body);}
@@ -277,9 +277,9 @@
   #experience .wrap,#skills .wrap,#education .wrap{padding-top:24px;padding-bottom:24px;}
   #about .about-grid>div:first-child{padding:4px 0;}
   .skill-tags span{background:rgba(16,17,32,.85);}
-  .stage .model{filter:drop-shadow(0 0 5px rgba(242,161,74,.28));}
+  .stage .model{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--blue) 28%,transparent));}
   .media-grid figure{background:rgba(4,5,12,.7);}
-  .media-grid img.contain{background:radial-gradient(circle at 50% 55%,rgba(242,161,74,.14),transparent 70%);}
+  .media-grid img.contain{background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--blue) 14%,transparent),transparent 70%);}
   svg.blueprint{background:#d9e4ef;}
   svg.blueprint text{fill:#18406b;}
   svg.blueprint .call{stroke:#18406b;}
@@ -300,13 +300,30 @@
   @media (max-width:760px){.hero-card{padding:28px 22px 24px;}}
   header.hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:radial-gradient(ellipse 60% 70% at 28% 48%,rgba(4,5,12,.82),rgba(4,5,12,.45) 55%,transparent 80%);}
-  ::selection{background:rgba(242,161,74,.35);}
+  ::selection{background:color-mix(in srgb,var(--blue) 35%,transparent);}
   h1{font-size:clamp(34px,6vw,64px);}
   .proj-panel h3{font-size:clamp(17px,2vw,21px);line-height:1.3;}
   .card h3,.tl-role{font-size:15.5px;}
   .bay-tab b{font-size:13.5px;}
   .sectionhead h2{font-size:clamp(20px,2.6vw,26px);}
-  .stage .model{filter:drop-shadow(0 0 5px rgba(111,227,255,.25));}
+  .stage .model{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--amber) 28%,transparent));}
+
+  /* ===== PROJECT THEMES (switch with the selected project) ===== */
+  @property --blue{syntax:'<color>';inherits:true;initial-value:#f2a14a;}
+  @property --amber{syntax:'<color>';inherits:true;initial-value:#6fe3ff;}
+  body{--blue-dim:color-mix(in srgb,var(--blue) 13%,transparent);transition:--blue .7s ease,--amber .7s ease;}
+  body[data-theme="mars"]{--blue:#ff7a3d;--amber:#9ad7ff;}
+  body[data-theme="farm"]{--blue:#a0d444;--amber:#ffd166;}
+  body[data-theme="aurora"]{--blue:#7cffb2;--amber:#c58bff;}
+  body[data-theme="track"]{--blue:#ff3b55;--amber:#3ad1ff;}
+  canvas#bgfx{transition:opacity .38s ease;}
+  canvas#bgfx.fade{opacity:0;}
+  .theme-reset{
+    font:inherit;font-family:var(--mono);font-size:11.5px;color:var(--blue);background:none;cursor:pointer;
+    border:1px solid color-mix(in srgb,var(--blue) 45%,transparent);border-radius:2px;padding:2px 8px;margin-left:10px;
+  }
+  .theme-reset:hover{background:var(--blue-dim);}
+  .theme-reset[hidden]{display:none;}
 </style>
 </head>
 <body>
@@ -354,7 +371,7 @@
     <div class="sectionhead"><span class="tag">00 · FEATURED</span><h2>Pick a project</h2></div>
 
     <div class="bay">
-      <div class="caption"><span>G1.BAY — Unitree G1 + Dex3 hands, pick and present</span><span>choose a tab or click a model on the table</span></div>
+      <div class="caption"><span>G1.BAY — Unitree G1 + Dex3 hands, pick and present</span><span><span id="theme-name">choose a tab or click a model on the table</span><button class="theme-reset" id="theme-reset" type="button" hidden>↺ Space</button></span></div>
 
       <div class="bay-tabs" role="tablist" aria-label="Featured projects">
         <button class="bay-tab" role="tab" id="tab-erc" data-id="erc" aria-controls="panel-erc" aria-selected="false">ERC 2026<b>Mars rover</b></button>
@@ -450,7 +467,7 @@
           </g>
 
           <radialGradient id="halo">
-            <stop offset="0" stop-color="#f2a14a" stop-opacity=".16"/><stop offset="1" stop-color="#f2a14a" stop-opacity="0"/>
+            <stop offset="0" style="stop-color:var(--blue);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--blue);stop-opacity:0"/>
           </radialGradient>
           <pattern id="dotgrid" width="30" height="30" patternUnits="userSpaceOnUse">
             <circle class="grid-dot" cx="15" cy="15" r="1.3"/>
@@ -459,7 +476,7 @@
 
         <rect x="0" y="96" width="900" height="370" fill="url(#dotgrid)"/>
         <ellipse cx="450" cy="250" rx="230" ry="190" fill="url(#halo)"/>
-        <line x1="0" y1="450" x2="900" y2="450" stroke="rgba(242,161,74,.4)"/>
+        <line x1="0" y1="450" x2="900" y2="450" style="stroke:color-mix(in srgb,var(--blue) 40%,transparent)"/>
         <path d="M 410 456 h 80 M 410 452 v 8 M 490 452 v 8" stroke="var(--blue)" stroke-width="1.2" fill="none"/>
         <text x="450" y="463" text-anchor="middle" class="slot-label" style="fill:var(--blue)">PRESENT</text>
 
@@ -469,8 +486,8 @@
         <g id="g1-arms"></g>
 
         <g id="table">
-          <path d="M 40 300 L 860 300 L 872 312 L 28 312 Z" fill="#1a2236" stroke="rgba(111,227,255,.55)"/>
-          <rect x="28" y="312" width="844" height="42" fill="rgba(10,14,30,.75)" stroke="rgba(111,227,255,.3)"/>
+          <path d="M 40 300 L 860 300 L 872 312 L 28 312 Z" fill="#1a2236" style="stroke:color-mix(in srgb,var(--amber) 55%,transparent)"/>
+          <rect x="28" y="312" width="844" height="42" fill="rgba(10,14,30,.75)" style="stroke:color-mix(in srgb,var(--amber) 30%,transparent)"/>
           <rect x="44" y="354" width="8" height="96" fill="#2a3450"/>
           <rect x="848" y="354" width="8" height="96" fill="#2a3450"/>
         </g>
@@ -1070,7 +1087,9 @@
 
   /* ---------- tabs, panels, slots ---------- */
   const tabs = [...document.querySelectorAll('.bay-tab')];
-  function choose(id, focus) {
+  const THEME = { erc: 'mars', terra: 'farm', hum: 'aurora', f1: 'track' };
+  const THEME_NAME = { mars: 'theme: Mars dusk', farm: 'theme: field at sunrise', aurora: 'theme: Helsinki aurora', track: 'theme: night circuit' };
+  function choose(id, focus, user) {
     tabs.forEach(t => {
       const on = t.dataset.id === id;
       t.setAttribute('aria-selected', on);
@@ -1085,19 +1104,20 @@
       slotEls[k].classList.toggle('on', k === id);
     });
     want = id; run();
+    if (user && window.bgTheme) window.bgTheme(THEME[id]);
   }
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => choose(t.dataset.id));
+    t.addEventListener('click', () => choose(t.dataset.id, false, true));
     t.addEventListener('keydown', e => {
       const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!k) return;
       e.preventDefault();
-      choose(tabs[(i + k + tabs.length) % tabs.length].dataset.id, true);
+      choose(tabs[(i + k + tabs.length) % tabs.length].dataset.id, true, true);
     });
   });
   Object.entries(slotEls).forEach(([id, s]) => {
-    s.addEventListener('click', () => choose(id));
-    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(id); } });
+    s.addEventListener('click', () => choose(id, false, true));
+    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(id, false, true); } });
   });
 
   // YouTube: load the player only when asked
@@ -1114,6 +1134,11 @@
   }, { once: true }));
 
   if (reduce) document.querySelectorAll('video.auto').forEach(v => v.controls = true);
+  $('theme-reset').addEventListener('click', () => window.bgTheme && window.bgTheme('space'));
+  document.addEventListener('bgtheme', e => {
+    $('theme-reset').hidden = e.detail === 'space';
+    $('theme-name').textContent = THEME_NAME[e.detail] || 'choose a tab or click a model on the table';
+  });
   render();
   choose('erc');
   // start the robot once the bay is on screen
@@ -1125,8 +1150,10 @@
 </script>
 
 <script>
-/* Pixel-art deep space: a black hole with a lensed accretion disk, a Dyson sphere under
-   construction, a wormhole showing another galaxy, and robots at work on an alien planet. */
+/* Pixel-art backgrounds, one per theme. Default: deep space (black hole, Dyson sphere,
+   wormhole, robots on an alien planet). Picking a project switches to its own scene:
+   Mars (ERC rover), a farm at sunrise (HSM-Terra), a Helsinki winter night with aurora
+   (Junction humanoid) and a night circuit with racing cars (F1TENTH). */
 (() => {
   const cv = document.getElementById('bgfx'), g = cv.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1150,321 +1177,692 @@
   const HEAT = ['#2a0b06', '#5c1a08', '#a63b0f', '#e2701e', '#ffb054', '#ffe0a0', '#fff8ea'].map(hex);
   const heat = (v, x, y) => HEAT[clamp(Math.floor(v * (HEAT.length - 1) + dither(x, y) * .999), 0, HEAT.length - 1)];
 
-  let W, H, S, sky, ground, stars, surfY, bh, dy, wh, rovers, rig, dish, pads, flyers = [], nextFly = 0;
+  /* ============ SPACE (default) ============ */
+  function makeSpace() {
+    let W, H, S, sky, ground, stars, surfY, bh, dy, wh, rovers, rig, dish, pads, flyers = [], nextFly = 0;
 
-  function build() {
-    W = Math.ceil(innerWidth / PX); H = Math.ceil(innerHeight / PX);
-    cv.width = W; cv.height = H;
-    S = Math.min(W, H);
+    function build() {
+      W = Math.ceil(innerWidth / PX); H = Math.ceil(innerHeight / PX);
+      cv.width = W; cv.height = H;
+      S = Math.min(W, H);
 
-    /* --- sky: deep gradient + dithered nebula + static stars --- */
-    let c; [sky, c] = off(W, H);
-    const img = c.createImageData(W, H), d = img.data;
-    const top = hex('#03040a'), bot = hex('#0b0d22'), neb1 = hex('#3a1450'), neb2 = hex('#0f3d52');
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const i = (y * W + x) * 4, t = y / H;
-      let col = top.map((v, k) => v + (bot[k] - v) * t);
-      const n = vnoise(x / 38, y / 38) * .6 + vnoise(x / 13, y / 13) * .4;
-      const band = Math.exp(-Math.pow((y / H - .35 - (x / W) * .25) * 3.2, 2));   // diagonal nebula band
-      const lvl = n * band;
-      if (lvl > .42 + dither(x, y) * .18) col = col.map((v, k) => v + (neb1[k] - v) * .45);
-      if (lvl > .55 + dither(x, y) * .15) col = col.map((v, k) => v + (neb2[k] - v) * .35);
-      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+      /* --- sky: deep gradient + dithered nebula + static stars --- */
+      let c; [sky, c] = off(W, H);
+      const img = c.createImageData(W, H), d = img.data;
+      const top = hex('#03040a'), bot = hex('#0b0d22'), neb1 = hex('#3a1450'), neb2 = hex('#0f3d52');
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = (y * W + x) * 4, t = y / H;
+        let col = top.map((v, k) => v + (bot[k] - v) * t);
+        const n = vnoise(x / 38, y / 38) * .6 + vnoise(x / 13, y / 13) * .4;
+        const band = Math.exp(-Math.pow((y / H - .35 - (x / W) * .25) * 3.2, 2));   // diagonal nebula band
+        const lvl = n * band;
+        if (lvl > .42 + dither(x, y) * .18) col = col.map((v, k) => v + (neb1[k] - v) * .45);
+        if (lvl > .55 + dither(x, y) * .15) col = col.map((v, k) => v + (neb2[k] - v) * .35);
+        d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+      }
+      c.putImageData(img, 0, 0);
+      for (let k = 0; k < W * H / 60; k++) {
+        c.fillStyle = ['#2c3350', '#3b4466', '#55608a'][RI(0, 2)];
+        c.fillRect(RI(0, W), RI(0, H), 1, 1);
+      }
+      // a small ringed planet far away
+      const px = Math.round(W * .36), py = Math.round(H * .12), pr = Math.max(3, Math.round(S * .025));
+      for (let y = -pr; y <= pr; y++) for (let x = -pr; x <= pr; x++) if (x * x + y * y <= pr * pr) {
+        c.fillStyle = (x + y > pr * .4) ? '#3c2f52' : ((y + pr) % 3 ? '#7d5f8f' : '#8f73a0');
+        c.fillRect(px + x, py + y, 1, 1);
+      }
+      c.fillStyle = '#b9a6c9';
+      for (let x = -pr * 2; x <= pr * 2; x++) { const yy = Math.round(x * .25); if (!(Math.abs(x) < pr && yy < 0 + 1 && x * x + yy * yy < pr * pr && x < 0)) c.fillRect(px + x, py + yy, 1, 1); }
+
+      stars = Array.from({ length: Math.round(W * H / 170) }, () => ({ x: RI(0, W), y: RI(0, H), p: R(0, 6.28), s: R(.5, 2), big: Math.random() < .08, col: ['#ffffff', '#cfe0ff', '#ffe6c4', '#bfefff'][RI(0, 3)] }));
+
+      /* --- alien planet surface --- */
+      let k; [ground, k] = off(W, H);
+      const y0 = H - Math.max(16, Math.round(H * .14));
+      surfY = x => Math.round(y0 + Math.pow((x - W / 2) / (W / 2), 2) * 4);
+      // distant ridge silhouette
+      let ry = y0 - 6;
+      for (let x = 0; x < W; x++) {
+        ry = clamp(ry + RI(-1, 1) + (Math.random() < .04 ? RI(-3, 3) : 0), y0 - 14, y0 - 2);
+        k.fillStyle = '#140d1f'; k.fillRect(x, ry, 1, surfY(x) - ry);
+      }
+      // atmosphere glow on the horizon
+      for (let x = 0; x < W; x++) { k.fillStyle = 'rgba(111,227,255,.16)'; k.fillRect(x, surfY(x) - 1, 1, 1); }
+      const soil = ['#3a1f26', '#30192a', '#271427', '#1d1022'].map(hex);
+      const gi = k.getImageData(0, 0, W, H), gd = gi.data;
+      for (let x = 0; x < W; x++) for (let y = surfY(x); y < H; y++) {
+        const t = (y - surfY(x)) / (H - y0 + 4), n = vnoise(x / 9, y / 4);
+        const idx = clamp(Math.floor(t * 3 + n * 1.2 + dither(x, y) * .8), 0, 3);
+        const i = (y * W + x) * 4, col = soil[idx];
+        gd[i] = col[0]; gd[i + 1] = col[1]; gd[i + 2] = col[2]; gd[i + 3] = 255;
+      }
+      k.putImageData(gi, 0, 0);
+      for (let x = 0; x < W; x++) { k.fillStyle = '#6b3a3a'; k.fillRect(x, surfY(x), 1, 1); }  // lit rim
+      // craters
+      for (let n = 0; n < Math.round(W / 22); n++) {
+        const cx = RI(4, W - 4), cy = surfY(cx) + RI(4, H - y0 - 3), rw = RI(3, 7);
+        for (let x = -rw; x <= rw; x++) {
+          const hh = Math.round(Math.sqrt(1 - (x / rw) ** 2) * rw * .35);
+          k.fillStyle = '#150b18'; k.fillRect(cx + x, cy - hh + 1, 1, hh * 2);
+          k.fillStyle = '#5a3036'; k.fillRect(cx + x, cy + hh, 1, 1);
+        }
+      }
+      // structures: habitat domes, solar arrays, comm dish, landing pads
+      const place = f => Math.round(W * f);
+      pads = [];
+      const dome = (cx, r) => {
+        const sy = surfY(cx);
+        for (let y = 0; y <= r; y++) {
+          const hw = Math.round(Math.sqrt(r * r - y * y));
+          k.fillStyle = y % 3 === 0 ? '#5c7aa0' : '#2c3d5c'; k.fillRect(cx - hw, sy - y, hw * 2 + 1, 1);
+        }
+        k.fillStyle = '#9fd8ff'; k.fillRect(cx - Math.round(r * .4), sy - Math.round(r * .55), 1, 1);
+        for (let x = -r + 2; x < r - 1; x += 3) { k.fillStyle = '#ffcf7a'; k.fillRect(cx + x, sy - 1, 1, 1); }
+      };
+      const solar = (x0, n) => {
+        for (let i = 0; i < n; i++) {
+          const x = x0 + i * 5, sy = surfY(x);
+          k.fillStyle = '#4b5570'; k.fillRect(x + 2, sy - 3, 1, 3);
+          k.fillStyle = '#1f4f8f'; k.fillRect(x, sy - 5, 4, 2);
+          k.fillStyle = '#4fa3ff'; k.fillRect(x, sy - 5, 4, 1);
+        }
+      };
+      if (W > 120) { dome(place(.18), 7); dome(place(.24), 4); solar(place(.5), 5); dome(place(.88), 5); }
+      else { dome(place(.2), 5); solar(place(.55), 3); }
+      dish = { x: place(W > 120 ? .7 : .85), t0: 0 };
+      { const x = dish.x, sy = surfY(x);
+        k.fillStyle = '#4b5570'; k.fillRect(x, sy - 6, 1, 6); k.fillRect(x - 1, sy - 1, 3, 1);
+        k.fillStyle = '#c9d3e6'; k.fillRect(x - 4, sy - 9, 1, 1); k.fillRect(x - 3, sy - 8, 1, 1); k.fillRect(x - 2, sy - 7, 4, 1); k.fillRect(x + 2, sy - 8, 1, 1); k.fillRect(x + 3, sy - 9, 1, 1);
+        k.fillRect(x, sy - 11, 1, 3); dish.y = sy - 12; }
+      [place(.4), place(.43), place(.46)].forEach(x => pads.push({ x, y: surfY(x) - 1 }));
+      rig = { x: place(W > 120 ? .32 : .4) };
+      rig.y = surfY(rig.x);
+      rovers = Array.from({ length: W > 120 ? 3 : 2 }, (_, i) => ({ x: R(0, W), sp: R(1.2, 2.4) * (i % 2 ? -1 : 1), ph: R(0, 6) }));
+
+      /* --- celestial objects (positions scale with the screen) --- */
+      bh = { cx: Math.round(W * (W > 160 ? .8 : .72)), cy: Math.round(H * .22), rs: Math.max(5, Math.round(S * .055)) };
+      bh.hw = Math.ceil(bh.rs * 3.8); bh.hh = Math.ceil(bh.rs * 1.9);
+      [bh.c, bh.g] = off(bh.hw * 2, bh.hh * 2); bh.img = bh.g.createImageData(bh.hw * 2, bh.hh * 2);
+      dy = { cx: Math.round(W * (W > 160 ? .6 : .25)), cy: Math.round(H * (W > 160 ? .5 : .45)), r: Math.max(6, Math.round(S * .065)) };
+      dy.hw = dy.r + 4; [dy.c, dy.g] = off(dy.hw * 2, dy.hw * 2); dy.img = dy.g.createImageData(dy.hw * 2, dy.hw * 2);
+      dy.bots = Array.from({ length: 5 }, (_, i) => ({ a: i * 1.26, sp: R(.3, .6), tilt: R(-.6, .6), rr: R(1.25, 1.5) }));
+      wh = { cx: Math.round(W * .1), cy: Math.round(H * .62), r: Math.max(5, Math.round(S * .05)) };
+      wh.hw = Math.ceil(wh.r * 1.5); [wh.c, wh.g] = off(wh.hw * 2, wh.hw * 2); wh.img = wh.g.createImageData(wh.hw * 2, wh.hw * 2);
+    }
+
+    /* black hole: shadow, photon ring, edge-on disk in front, lensed image of the far disk above and below */
+    function drawBlackHole(t) {
+      const { rs, hw, hh, img } = bh, d = img.data;
+      for (let y = 0; y < hh * 2; y++) for (let x = 0; x < hw * 2; x++) {
+        const X = (x - hw + .5) / rs, Y = (y - hh + .5) / rs, r = Math.hypot(X, Y), i = (y * hw * 2 + x) * 4;
+        let col = null, a = 255;
+        const band = .09 + .035 * Math.abs(X);
+        if (Math.abs(Y) < band && Math.abs(X) < 3.6) {
+          // front disk: hotter inside, Doppler-brighter on the approaching (left) side, streaky turbulence
+          const rr = Math.max(Math.abs(X), .9), temp = 1 - (rr - 1) / 2.8;
+          const streak = .75 + .25 * Math.sin(rr * 11 - t * 3.2 / rr + (Y > 0 ? 1 : 0));
+          const dop = 1 + .32 * (X < 0 ? 1 : -1);
+          const edge = 1 - Math.abs(Y) / band * .5;
+          col = heat(clamp(temp * streak * dop * edge, 0, 1), x, y);
+        } else if (r < 1) {
+          col = [0, 0, 0];
+        } else if (r < 1.055) {
+          col = HEAT[5];                                              // thin photon ring
+        } else if (r < 1.7) {
+          // lensed far side of the disk: a broad arc over the top, a thinner one underneath,
+          // pinched to a hairline at the sides where it meets the edge-on disk
+          const ang = Math.atan2(Y, X), vert = Math.pow(Math.abs(Math.sin(ang)), 1.6);
+          const width = .05 + (Y < 0 ? .4 : .24) * vert;
+          const prof = 1 - Math.abs(r - 1.08 - width * .9) / width;
+          const streak = .72 + .28 * Math.sin(ang * 11 + t * 1.6 + r * 6);
+          const dop = 1 + .3 * (X < 0 ? 1 : -1) * Math.abs(Math.cos(ang));
+          const v = prof * (.25 + .75 * vert) * streak * dop;
+          if (v > .1) col = heat(clamp(v, 0, 1), x, y);
+          else { a = 0; }
+        } else a = 0;
+        if (a === 0 || !col) {
+          // faint warm haze along the disk plane, dithered so it has no hard edges
+          const hz = Math.max(0, 1 - Math.abs(Y) / .55) * Math.max(0, 1 - Math.abs(X) / 3.8);
+          col = [255, 150, 60]; a = hz > dither(x, y) * .9 ? Math.round(hz * 34) : 0;
+        }
+        d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = a;
+      }
+      bh.g.putImageData(img, 0, 0);
+      g.drawImage(bh.c, bh.cx - hw, bh.cy - hh);
+    }
+
+    /* Dyson sphere: a star seen through a rotating lattice of panels, some bays still open */
+    const PANEL = hex('#1b2848'), PANEL_L = hex('#33508a'), STRUT = hex('#8a96b8'), STAR = hex('#fff1c2'), STAR2 = hex('#ffb24a');
+    function drawDyson(t) {
+      const { r, hw, img } = dy, d = img.data, rot = t * .12, step = Math.PI / 7;
+      for (let y = 0; y < hw * 2; y++) for (let x = 0; x < hw * 2; x++) {
+        const X = x - hw + .5, Y = y - hw + .5, q = X * X + Y * Y, i = (y * hw * 2 + x) * 4;
+        let col = null, a = 255;
+        if (q <= r * r) {
+          const Z = Math.sqrt(r * r - q);
+          const lon = Math.atan2(X, Z) + rot, lat = Math.asin(clamp(Y / r, -1, 1));
+          const fl = (lon / step) - Math.floor(lon / step), fb = ((lat + Math.PI / 2) / step) % 1;
+          const ki = Math.floor(lon / step), li = Math.floor((lat + Math.PI / 2) / step);
+          const built = hash(((ki % 14) + 14) % 14, li) < .72;
+          const building = !built && hash(li, ((ki % 14) + 14) % 14) < .35 && Math.sin(t * 4 + ki) > .5;
+          if (fl < .14 || fb < .14) col = STRUT;
+          else if (built || building) {
+            const light = clamp((Z / r) * .8 + (-X / r) * .3, 0, 1);
+            col = light + dither(x, y) * .25 > .75 ? PANEL_L : PANEL;
+            if (building) col = hex('#6fe3ff');
+            else if (hash(x + ki, y + li) < .04) col = hex('#6fe3ff');
+          } else {
+            col = (q < (r * .55) ** 2) ? STAR : STAR2;                  // star shining through the gap
+          }
+        } else if (q <= (r + 3) ** 2) {
+          col = STAR2; a = 40 * (1 - (Math.sqrt(q) - r) / 3) + (dither(x, y) > .5 ? 25 : 0);
+        } else a = 0;
+        if (!col) col = [0, 0, 0];
+        d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = a;
+      }
+      // construction drones: drawn behind or in front of the sphere depending on their orbit
+      const front = [];
+      for (const b of dy.bots) {
+        const ang = b.a + t * b.sp, ox = Math.cos(ang) * r * b.rr, oy = Math.sin(ang) * r * b.rr * b.tilt, z = Math.sin(ang);
+        const bx = Math.round(ox + hw), by = Math.round(oy + hw);
+        if (z < 0 && ox * ox + oy * oy < r * r) continue;
+        front.push([bx, by]);
+      }
+      dy.g.putImageData(img, 0, 0);
+      dy.g.fillStyle = '#6fe3ff';
+      front.forEach(([bx, by]) => dy.g.fillRect(bx, by, 1, 1));
+      g.drawImage(dy.c, dy.cx - hw, dy.cy - hw);
+    }
+
+    /* wormhole: a sphere showing a swirled view of another galaxy, with a lensing ring */
+    function drawWormhole(t) {
+      const { r, hw, img } = wh, d = img.data;
+      for (let y = 0; y < hw * 2; y++) for (let x = 0; x < hw * 2; x++) {
+        const X = x - hw + .5, Y = y - hw + .5, q = Math.hypot(X, Y) / r, i = (y * hw * 2 + x) * 4;
+        let col = [0, 0, 0], a = 0;
+        if (q < .9) {
+          const rad = Math.sqrt(q), ang = Math.atan2(Y, X) + (1 - q) * 3.2 + t * .25;
+          const arms = Math.max(0, Math.sin(2 * ang - rad * 9));
+          let v = Math.exp(-rad * 3.2) * 1.1 + arms * Math.exp(-rad * 1.6) * .55;
+          if (hash(Math.round(ang * 30), Math.round(rad * 40)) > .985) v += .7;
+          const lv = clamp(Math.floor((v + dither(x, y) * .25) * 4), 0, 4);
+          col = [hex('#0a0c24'), hex('#2a2a6e'), hex('#6a5bc4'), hex('#b8c8ff'), hex('#ffffff')][lv]; a = 255;
+        } else if (q < 1.02) {
+          col = hex(Math.sin(Math.atan2(Y, X) * 3 + t * 2) > 0 ? '#e6f6ff' : '#8fd8ff'); a = 255;      // Einstein ring
+        } else if (q < 1.45) {
+          col = hex('#6fe3ff'); a = (1.45 - q) / .43 * 70 * (dither(x, y) > .4 ? 1 : .4);
+        }
+        d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = a;
+      }
+      wh.g.putImageData(img, 0, 0);
+      g.drawImage(wh.c, wh.cx - hw, wh.cy - hw);
+    }
+
+    /* sprites */
+    const ROVER = ['....m....', '....m....', '.bbbbbbb.', 'pbbbbbbbp', '.w.w.w.w.'];
+    const SAT = ['ss.....ss', 'ssgggggss', 'ss.....ss'];
+    const DRONE = ['ww...ww', '.bbbbb.', '..beb..'];
+    function sprite(rows, x, y, pal, t) {
+      rows.forEach((row, ry) => [...row].forEach((ch, rx) => {
+        if (ch === '.') return;
+        let c = pal[ch]; if (typeof c === 'function') c = c(t, rx); if (!c) return;
+        g.fillStyle = c; g.fillRect(Math.round(x) + rx, Math.round(y) + ry, 1, 1);
+      }));
+    }
+    const roverPal = { m: (t, rx) => '#9aa6c0', b: '#d9dee8', p: '#4fa3ff', w: (t, rx) => ((rx + Math.floor(t * 6)) % 2 ? '#1a1c26' : '#555a6e') };
+    const satPal = { s: '#3f7fd8', g: '#e8c46a' };
+    const dronePal = { w: (t) => (Math.sin(t * 40) > 0 ? '#9aa6c0' : null), b: '#5d6680', e: (t) => (Math.sin(t * 5) > 0 ? '#ff5a5a' : '#6fe3ff') };
+
+    let last = 0;
+    function frame(now) {
+      const t = now / 1000, dt = Math.min(.1, (now - last) / 1000 || 0); last = now;
+      g.drawImage(sky, 0, 0);
+      for (const s of stars) {
+        const a = .3 + .7 * Math.abs(Math.sin(t * s.s * .6 + s.p));
+        g.globalAlpha = a; g.fillStyle = s.col; g.fillRect(s.x, s.y, 1, 1);
+        if (s.big && a > .85) { g.globalAlpha = a * .4; g.fillRect(s.x - 1, s.y, 3, 1); g.fillRect(s.x, s.y - 1, 1, 3); }
+      }
+      g.globalAlpha = 1;
+
+      drawWormhole(t);
+      drawDyson(t);
+      drawBlackHole(t);
+
+      // satellites and drones crossing the sky
+      if (!reduce) {
+        if (now > nextFly && flyers.length < 3) {
+          const kind = RI(0, 2), dir = Math.random() < .5 ? 1 : -1;
+          flyers.push({ kind, dir, x: dir > 0 ? -10 : W + 10, y: R(H * .05, H * .55), sp: kind === 2 ? R(14, 24) : R(4, 8), ph: R(0, 6) });
+          nextFly = now + R(3500, 9000);
+        }
+        flyers = flyers.filter(f => f.x > -14 && f.x < W + 14);
+        for (const f of flyers) {
+          f.x += f.dir * f.sp * dt;
+          if (f.kind === 2) {                                   // shooting comet
+            for (let j = 0; j < 8; j++) { g.fillStyle = `rgba(200,240,255,${(1 - j / 8) * .9})`; g.fillRect(Math.round(f.x - f.dir * j), Math.round(f.y + j * .3), 1, 1); }
+          } else sprite(f.kind ? SAT : DRONE, f.x, f.y + Math.sin(t + f.ph) * 1.5, f.kind ? satPal : dronePal, t);
+        }
+      }
+
+      g.drawImage(ground, 0, 0);
+
+      // comm dish: signal rings rising
+      const ph = (t * .6) % 1;
+      for (let j = 0; j < 3; j++) {
+        const p = (ph + j / 3) % 1, rr = Math.round(2 + p * 12);
+        g.fillStyle = `rgba(111,227,255,${(1 - p) * .8})`;
+        for (let x = -rr; x <= rr; x++) { const yy = Math.round(Math.sqrt(Math.max(0, rr * rr - x * x)) * .45); g.fillRect(dish.x + x, dish.y - yy, 1, 1); }
+      }
+      // landing pad lights chase
+      pads.forEach((p, i) => { g.fillStyle = Math.floor(t * 3) % pads.length === i ? '#ffb054' : '#4a2a1a'; g.fillRect(p.x, p.y, 1, 1); });
+
+      // mining rig with a robotic arm and drill
+      { const { x, y } = rig;
+        g.fillStyle = '#4b5570'; g.fillRect(x - 3, y - 2, 7, 2); g.fillRect(x, y - 10, 1, 8);
+        g.fillStyle = '#d9dee8'; g.fillRect(x - 1, y - 11, 3, 2);
+        const a1 = -.6 + Math.sin(t * .9) * .35, l1 = 6, l2 = 6;
+        const ex = x + Math.cos(a1) * l1, ey = y - 10 + Math.sin(a1) * l1 * -1;
+        const a2 = a1 - 1.9 + Math.sin(t * .9 + 1) * .3;
+        const hx = ex + Math.cos(a2) * l2, hy = ey - Math.sin(a2) * l2;
+        g.fillStyle = '#e2701e';
+        for (let s = 0; s <= 1; s += .12) { g.fillRect(Math.round(x + (ex - x) * s), Math.round(y - 10 + (ey - y + 10) * s), 1, 1); g.fillRect(Math.round(ex + (hx - ex) * s), Math.round(ey + (hy - ey) * s), 1, 1); }
+        if (Math.sin(t * 20) > 0) { g.fillStyle = '#fff1a8'; g.fillRect(Math.round(hx), Math.round(hy) + 1, 1, 1); }
+        g.fillStyle = Math.sin(t * 3) > 0 ? '#ff5a5a' : '#5a1a1a'; g.fillRect(x, y - 12, 1, 1);
+      }
+
+      // rovers driving over the terrain
+      for (const r of rovers) {
+        if (!reduce) r.x += r.sp * dt;
+        if (r.x > W + 10) r.x = -10; if (r.x < -10) r.x = W + 10;
+        const sx = Math.round(r.x), sy = surfY(clamp(sx + 4, 0, W - 1)) - 5;
+        sprite(ROVER, sx, sy, roverPal, t * Math.sign(r.sp));
+        if (Math.sin(t * 2.5 + r.ph) > .6) { g.fillStyle = '#6fe3ff'; g.fillRect(sx + 4, sy - 1, 1, 1); }
+      }
+    }
+
+    return { build, frame };
+  }
+
+  /* ---------- shared helpers for the project scenes ---------- */
+  const size = () => { const w = Math.ceil(innerWidth / PX), h = Math.ceil(innerHeight / PX); cv.width = w; cv.height = h; return [w, h]; };
+  // vertical gradient through evenly spaced colour stops, ordered-dithered between bands
+  function gradient(c, w, y0, y1, stops) {
+    const cols = stops.map(hex), img = c.getImageData(0, 0, w, c.canvas.height), d = img.data, n = cols.length - 1;
+    for (let y = Math.max(0, y0); y < Math.min(c.canvas.height, y1); y++) {
+      const f = (y - y0) / Math.max(1, y1 - y0) * n, i = Math.min(n, Math.floor(f)), fr = f - i;
+      for (let x = 0; x < w; x++) {
+        const col = cols[Math.min(n, fr > dither(x, y) ? i + 1 : i)], k = (y * w + x) * 4;
+        d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2]; d[k + 3] = 255;
+      }
     }
     c.putImageData(img, 0, 0);
-    for (let k = 0; k < W * H / 60; k++) {
-      c.fillStyle = ['#2c3350', '#3b4466', '#55608a'][RI(0, 2)];
-      c.fillRect(RI(0, W), RI(0, H), 1, 1);
-    }
-    // a small ringed planet far away
-    const px = Math.round(W * .36), py = Math.round(H * .12), pr = Math.max(3, Math.round(S * .025));
-    for (let y = -pr; y <= pr; y++) for (let x = -pr; x <= pr; x++) if (x * x + y * y <= pr * pr) {
-      c.fillStyle = (x + y > pr * .4) ? '#3c2f52' : ((y + pr) % 3 ? '#7d5f8f' : '#8f73a0');
-      c.fillRect(px + x, py + y, 1, 1);
-    }
-    c.fillStyle = '#b9a6c9';
-    for (let x = -pr * 2; x <= pr * 2; x++) { const yy = Math.round(x * .25); if (!(Math.abs(x) < pr && yy < 0 + 1 && x * x + yy * yy < pr * pr && x < 0)) c.fillRect(px + x, py + yy, 1, 1); }
-
-    stars = Array.from({ length: Math.round(W * H / 170) }, () => ({ x: RI(0, W), y: RI(0, H), p: R(0, 6.28), s: R(.5, 2), big: Math.random() < .08, col: ['#ffffff', '#cfe0ff', '#ffe6c4', '#bfefff'][RI(0, 3)] }));
-
-    /* --- alien planet surface --- */
-    let k; [ground, k] = off(W, H);
-    const y0 = H - Math.max(16, Math.round(H * .14));
-    surfY = x => Math.round(y0 + Math.pow((x - W / 2) / (W / 2), 2) * 4);
-    // distant ridge silhouette
-    let ry = y0 - 6;
-    for (let x = 0; x < W; x++) {
-      ry = clamp(ry + RI(-1, 1) + (Math.random() < .04 ? RI(-3, 3) : 0), y0 - 14, y0 - 2);
-      k.fillStyle = '#140d1f'; k.fillRect(x, ry, 1, surfY(x) - ry);
-    }
-    // atmosphere glow on the horizon
-    for (let x = 0; x < W; x++) { k.fillStyle = 'rgba(111,227,255,.16)'; k.fillRect(x, surfY(x) - 1, 1, 1); }
-    const soil = ['#3a1f26', '#30192a', '#271427', '#1d1022'].map(hex);
-    const gi = k.getImageData(0, 0, W, H), gd = gi.data;
-    for (let x = 0; x < W; x++) for (let y = surfY(x); y < H; y++) {
-      const t = (y - surfY(x)) / (H - y0 + 4), n = vnoise(x / 9, y / 4);
-      const idx = clamp(Math.floor(t * 3 + n * 1.2 + dither(x, y) * .8), 0, 3);
-      const i = (y * W + x) * 4, col = soil[idx];
-      gd[i] = col[0]; gd[i + 1] = col[1]; gd[i + 2] = col[2]; gd[i + 3] = 255;
-    }
-    k.putImageData(gi, 0, 0);
-    for (let x = 0; x < W; x++) { k.fillStyle = '#6b3a3a'; k.fillRect(x, surfY(x), 1, 1); }  // lit rim
-    // craters
-    for (let n = 0; n < Math.round(W / 22); n++) {
-      const cx = RI(4, W - 4), cy = surfY(cx) + RI(4, H - y0 - 3), rw = RI(3, 7);
-      for (let x = -rw; x <= rw; x++) {
-        const hh = Math.round(Math.sqrt(1 - (x / rw) ** 2) * rw * .35);
-        k.fillStyle = '#150b18'; k.fillRect(cx + x, cy - hh + 1, 1, hh * 2);
-        k.fillStyle = '#5a3036'; k.fillRect(cx + x, cy + hh, 1, 1);
-      }
-    }
-    // structures: habitat domes, solar arrays, comm dish, landing pads
-    const place = f => Math.round(W * f);
-    pads = [];
-    const dome = (cx, r) => {
-      const sy = surfY(cx);
-      for (let y = 0; y <= r; y++) {
-        const hw = Math.round(Math.sqrt(r * r - y * y));
-        k.fillStyle = y % 3 === 0 ? '#5c7aa0' : '#2c3d5c'; k.fillRect(cx - hw, sy - y, hw * 2 + 1, 1);
-      }
-      k.fillStyle = '#9fd8ff'; k.fillRect(cx - Math.round(r * .4), sy - Math.round(r * .55), 1, 1);
-      for (let x = -r + 2; x < r - 1; x += 3) { k.fillStyle = '#ffcf7a'; k.fillRect(cx + x, sy - 1, 1, 1); }
-    };
-    const solar = (x0, n) => {
-      for (let i = 0; i < n; i++) {
-        const x = x0 + i * 5, sy = surfY(x);
-        k.fillStyle = '#4b5570'; k.fillRect(x + 2, sy - 3, 1, 3);
-        k.fillStyle = '#1f4f8f'; k.fillRect(x, sy - 5, 4, 2);
-        k.fillStyle = '#4fa3ff'; k.fillRect(x, sy - 5, 4, 1);
-      }
-    };
-    if (W > 120) { dome(place(.18), 7); dome(place(.24), 4); solar(place(.5), 5); dome(place(.88), 5); }
-    else { dome(place(.2), 5); solar(place(.55), 3); }
-    dish = { x: place(W > 120 ? .7 : .85), t0: 0 };
-    { const x = dish.x, sy = surfY(x);
-      k.fillStyle = '#4b5570'; k.fillRect(x, sy - 6, 1, 6); k.fillRect(x - 1, sy - 1, 3, 1);
-      k.fillStyle = '#c9d3e6'; k.fillRect(x - 4, sy - 9, 1, 1); k.fillRect(x - 3, sy - 8, 1, 1); k.fillRect(x - 2, sy - 7, 4, 1); k.fillRect(x + 2, sy - 8, 1, 1); k.fillRect(x + 3, sy - 9, 1, 1);
-      k.fillRect(x, sy - 11, 1, 3); dish.y = sy - 12; }
-    [place(.4), place(.43), place(.46)].forEach(x => pads.push({ x, y: surfY(x) - 1 }));
-    rig = { x: place(W > 120 ? .32 : .4) };
-    rig.y = surfY(rig.x);
-    rovers = Array.from({ length: W > 120 ? 3 : 2 }, (_, i) => ({ x: R(0, W), sp: R(1.2, 2.4) * (i % 2 ? -1 : 1), ph: R(0, 6) }));
-
-    /* --- celestial objects (positions scale with the screen) --- */
-    bh = { cx: Math.round(W * (W > 160 ? .8 : .72)), cy: Math.round(H * .22), rs: Math.max(5, Math.round(S * .055)) };
-    bh.hw = Math.ceil(bh.rs * 3.8); bh.hh = Math.ceil(bh.rs * 1.9);
-    [bh.c, bh.g] = off(bh.hw * 2, bh.hh * 2); bh.img = bh.g.createImageData(bh.hw * 2, bh.hh * 2);
-    dy = { cx: Math.round(W * (W > 160 ? .6 : .25)), cy: Math.round(H * (W > 160 ? .5 : .45)), r: Math.max(6, Math.round(S * .065)) };
-    dy.hw = dy.r + 4; [dy.c, dy.g] = off(dy.hw * 2, dy.hw * 2); dy.img = dy.g.createImageData(dy.hw * 2, dy.hw * 2);
-    dy.bots = Array.from({ length: 5 }, (_, i) => ({ a: i * 1.26, sp: R(.3, .6), tilt: R(-.6, .6), rr: R(1.25, 1.5) }));
-    wh = { cx: Math.round(W * .1), cy: Math.round(H * .62), r: Math.max(5, Math.round(S * .05)) };
-    wh.hw = Math.ceil(wh.r * 1.5); [wh.c, wh.g] = off(wh.hw * 2, wh.hw * 2); wh.img = wh.g.createImageData(wh.hw * 2, wh.hw * 2);
   }
-
-  /* black hole: shadow, photon ring, edge-on disk in front, lensed image of the far disk above and below */
-  function drawBlackHole(t) {
-    const { rs, hw, hh, img } = bh, d = img.data;
-    for (let y = 0; y < hh * 2; y++) for (let x = 0; x < hw * 2; x++) {
-      const X = (x - hw + .5) / rs, Y = (y - hh + .5) / rs, r = Math.hypot(X, Y), i = (y * hw * 2 + x) * 4;
-      let col = null, a = 255;
-      const band = .09 + .035 * Math.abs(X);
-      if (Math.abs(Y) < band && Math.abs(X) < 3.6) {
-        // front disk: hotter inside, Doppler-brighter on the approaching (left) side, streaky turbulence
-        const rr = Math.max(Math.abs(X), .9), temp = 1 - (rr - 1) / 2.8;
-        const streak = .75 + .25 * Math.sin(rr * 11 - t * 3.2 / rr + (Y > 0 ? 1 : 0));
-        const dop = 1 + .32 * (X < 0 ? 1 : -1);
-        const edge = 1 - Math.abs(Y) / band * .5;
-        col = heat(clamp(temp * streak * dop * edge, 0, 1), x, y);
-      } else if (r < 1) {
-        col = [0, 0, 0];
-      } else if (r < 1.055) {
-        col = HEAT[5];                                              // thin photon ring
-      } else if (r < 1.7) {
-        // lensed far side of the disk: a broad arc over the top, a thinner one underneath,
-        // pinched to a hairline at the sides where it meets the edge-on disk
-        const ang = Math.atan2(Y, X), vert = Math.pow(Math.abs(Math.sin(ang)), 1.6);
-        const width = .05 + (Y < 0 ? .4 : .24) * vert;
-        const prof = 1 - Math.abs(r - 1.08 - width * .9) / width;
-        const streak = .72 + .28 * Math.sin(ang * 11 + t * 1.6 + r * 6);
-        const dop = 1 + .3 * (X < 0 ? 1 : -1) * Math.abs(Math.cos(ang));
-        const v = prof * (.25 + .75 * vert) * streak * dop;
-        if (v > .1) col = heat(clamp(v, 0, 1), x, y);
-        else { a = 0; }
-      } else a = 0;
-      if (a === 0 || !col) {
-        // faint warm haze along the disk plane, dithered so it has no hard edges
-        const hz = Math.max(0, 1 - Math.abs(Y) / .55) * Math.max(0, 1 - Math.abs(X) / 3.8);
-        col = [255, 150, 60]; a = hz > dither(x, y) * .9 ? Math.round(hz * 34) : 0;
-      }
-      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = a;
+  function disc(c, cx, cy, r, col) { c.fillStyle = col; for (let y = -r; y <= r; y++) { const hw = Math.round(Math.sqrt(Math.max(0, r * r - y * y))); c.fillRect(Math.round(cx - hw), Math.round(cy + y), hw * 2 + 1, 1); } }
+  function halo(c, cx, cy, r0, r1, rgb, a0) {
+    for (let y = -r1; y <= r1; y++) for (let x = -r1; x <= r1; x++) {
+      const q = Math.hypot(x, y); if (q < r0 || q > r1) continue;
+      const a = a0 * (1 - (q - r0) / (r1 - r0));
+      if (a > dither(cx + x, cy + y) * a0 * 1.2) { c.fillStyle = `rgba(${rgb},${a.toFixed(3)})`; c.fillRect(cx + x, cy + y, 1, 1); }
     }
-    bh.g.putImageData(img, 0, 0);
-    g.drawImage(bh.c, bh.cx - hw, bh.cy - hh);
   }
-
-  /* Dyson sphere: a star seen through a rotating lattice of panels, some bays still open */
-  const PANEL = hex('#1b2848'), PANEL_L = hex('#33508a'), STRUT = hex('#8a96b8'), STAR = hex('#fff1c2'), STAR2 = hex('#ffb24a');
-  function drawDyson(t) {
-    const { r, hw, img } = dy, d = img.data, rot = t * .12, step = Math.PI / 7;
-    for (let y = 0; y < hw * 2; y++) for (let x = 0; x < hw * 2; x++) {
-      const X = x - hw + .5, Y = y - hw + .5, q = X * X + Y * Y, i = (y * hw * 2 + x) * 4;
-      let col = null, a = 255;
-      if (q <= r * r) {
-        const Z = Math.sqrt(r * r - q);
-        const lon = Math.atan2(X, Z) + rot, lat = Math.asin(clamp(Y / r, -1, 1));
-        const fl = (lon / step) - Math.floor(lon / step), fb = ((lat + Math.PI / 2) / step) % 1;
-        const ki = Math.floor(lon / step), li = Math.floor((lat + Math.PI / 2) / step);
-        const built = hash(((ki % 14) + 14) % 14, li) < .72;
-        const building = !built && hash(li, ((ki % 14) + 14) % 14) < .35 && Math.sin(t * 4 + ki) > .5;
-        if (fl < .14 || fb < .14) col = STRUT;
-        else if (built || building) {
-          const light = clamp((Z / r) * .8 + (-X / r) * .3, 0, 1);
-          col = light + dither(x, y) * .25 > .75 ? PANEL_L : PANEL;
-          if (building) col = hex('#6fe3ff');
-          else if (hash(x + ki, y + li) < .04) col = hex('#6fe3ff');
-        } else {
-          col = (q < (r * .55) ** 2) ? STAR : STAR2;                  // star shining through the gap
-        }
-      } else if (q <= (r + 3) ** 2) {
-        col = STAR2; a = 40 * (1 - (Math.sqrt(q) - r) / 3) + (dither(x, y) > .5 ? 25 : 0);
-      } else a = 0;
-      if (!col) col = [0, 0, 0];
-      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = a;
-    }
-    // construction drones: drawn behind or in front of the sphere depending on their orbit
-    const front = [];
-    for (const b of dy.bots) {
-      const ang = b.a + t * b.sp, ox = Math.cos(ang) * r * b.rr, oy = Math.sin(ang) * r * b.rr * b.tilt, z = Math.sin(ang);
-      const bx = Math.round(ox + hw), by = Math.round(oy + hw);
-      if (z < 0 && ox * ox + oy * oy < r * r) continue;
-      front.push([bx, by]);
-    }
-    dy.g.putImageData(img, 0, 0);
-    dy.g.fillStyle = '#6fe3ff';
-    front.forEach(([bx, by]) => dy.g.fillRect(bx, by, 1, 1));
-    g.drawImage(dy.c, dy.cx - hw, dy.cy - hw);
-  }
-
-  /* wormhole: a sphere showing a swirled view of another galaxy, with a lensing ring */
-  function drawWormhole(t) {
-    const { r, hw, img } = wh, d = img.data;
-    for (let y = 0; y < hw * 2; y++) for (let x = 0; x < hw * 2; x++) {
-      const X = x - hw + .5, Y = y - hw + .5, q = Math.hypot(X, Y) / r, i = (y * hw * 2 + x) * 4;
-      let col = [0, 0, 0], a = 0;
-      if (q < .9) {
-        const rad = Math.sqrt(q), ang = Math.atan2(Y, X) + (1 - q) * 3.2 + t * .25;
-        const arms = Math.max(0, Math.sin(2 * ang - rad * 9));
-        let v = Math.exp(-rad * 3.2) * 1.1 + arms * Math.exp(-rad * 1.6) * .55;
-        if (hash(Math.round(ang * 30), Math.round(rad * 40)) > .985) v += .7;
-        const lv = clamp(Math.floor((v + dither(x, y) * .25) * 4), 0, 4);
-        col = [hex('#0a0c24'), hex('#2a2a6e'), hex('#6a5bc4'), hex('#b8c8ff'), hex('#ffffff')][lv]; a = 255;
-      } else if (q < 1.02) {
-        col = hex(Math.sin(Math.atan2(Y, X) * 3 + t * 2) > 0 ? '#e6f6ff' : '#8fd8ff'); a = 255;      // Einstein ring
-      } else if (q < 1.45) {
-        col = hex('#6fe3ff'); a = (1.45 - q) / .43 * 70 * (dither(x, y) > .4 ? 1 : .4);
-      }
-      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = a;
-    }
-    wh.g.putImageData(img, 0, 0);
-    g.drawImage(wh.c, wh.cx - hw, wh.cy - hw);
-  }
-
-  /* sprites */
-  const ROVER = ['....m....', '....m....', '.bbbbbbb.', 'pbbbbbbbp', '.w.w.w.w.'];
-  const SAT = ['ss.....ss', 'ssgggggss', 'ss.....ss'];
-  const DRONE = ['ww...ww', '.bbbbb.', '..beb..'];
-  function sprite(rows, x, y, pal, t) {
-    rows.forEach((row, ry) => [...row].forEach((ch, rx) => {
-      if (ch === '.') return;
-      let c = pal[ch]; if (typeof c === 'function') c = c(t, rx); if (!c) return;
+  function spr(rows, x, y, pal, t) {
+    for (let ry = 0; ry < rows.length; ry++) for (let rx = 0; rx < rows[ry].length; rx++) {
+      const ch = rows[ry][rx]; if (ch === '.') continue;
+      let c = pal[ch]; if (typeof c === 'function') c = c(t, rx, ry); if (!c) continue;
       g.fillStyle = c; g.fillRect(Math.round(x) + rx, Math.round(y) + ry, 1, 1);
-    }));
-  }
-  const roverPal = { m: (t, rx) => '#9aa6c0', b: '#d9dee8', p: '#4fa3ff', w: (t, rx) => ((rx + Math.floor(t * 6)) % 2 ? '#1a1c26' : '#555a6e') };
-  const satPal = { s: '#3f7fd8', g: '#e8c46a' };
-  const dronePal = { w: (t) => (Math.sin(t * 40) > 0 ? '#9aa6c0' : null), b: '#5d6680', e: (t) => (Math.sin(t * 5) > 0 ? '#ff5a5a' : '#6fe3ff') };
-
-  let last = 0;
-  function frame(now) {
-    const t = now / 1000, dt = Math.min(.1, (now - last) / 1000 || 0); last = now;
-    g.drawImage(sky, 0, 0);
-    for (const s of stars) {
-      const a = .3 + .7 * Math.abs(Math.sin(t * s.s * .6 + s.p));
-      g.globalAlpha = a; g.fillStyle = s.col; g.fillRect(s.x, s.y, 1, 1);
-      if (s.big && a > .85) { g.globalAlpha = a * .4; g.fillRect(s.x - 1, s.y, 3, 1); g.fillRect(s.x, s.y - 1, 1, 3); }
-    }
-    g.globalAlpha = 1;
-
-    drawWormhole(t);
-    drawDyson(t);
-    drawBlackHole(t);
-
-    // satellites and drones crossing the sky
-    if (!reduce) {
-      if (now > nextFly && flyers.length < 3) {
-        const kind = RI(0, 2), dir = Math.random() < .5 ? 1 : -1;
-        flyers.push({ kind, dir, x: dir > 0 ? -10 : W + 10, y: R(H * .05, H * .55), sp: kind === 2 ? R(14, 24) : R(4, 8), ph: R(0, 6) });
-        nextFly = now + R(3500, 9000);
-      }
-      flyers = flyers.filter(f => f.x > -14 && f.x < W + 14);
-      for (const f of flyers) {
-        f.x += f.dir * f.sp * dt;
-        if (f.kind === 2) {                                   // shooting comet
-          for (let j = 0; j < 8; j++) { g.fillStyle = `rgba(200,240,255,${(1 - j / 8) * .9})`; g.fillRect(Math.round(f.x - f.dir * j), Math.round(f.y + j * .3), 1, 1); }
-        } else sprite(f.kind ? SAT : DRONE, f.x, f.y + Math.sin(t + f.ph) * 1.5, f.kind ? satPal : dronePal, t);
-      }
-    }
-
-    g.drawImage(ground, 0, 0);
-
-    // comm dish: signal rings rising
-    const ph = (t * .6) % 1;
-    for (let j = 0; j < 3; j++) {
-      const p = (ph + j / 3) % 1, rr = Math.round(2 + p * 12);
-      g.fillStyle = `rgba(111,227,255,${(1 - p) * .8})`;
-      for (let x = -rr; x <= rr; x++) { const yy = Math.round(Math.sqrt(Math.max(0, rr * rr - x * x)) * .45); g.fillRect(dish.x + x, dish.y - yy, 1, 1); }
-    }
-    // landing pad lights chase
-    pads.forEach((p, i) => { g.fillStyle = Math.floor(t * 3) % pads.length === i ? '#ffb054' : '#4a2a1a'; g.fillRect(p.x, p.y, 1, 1); });
-
-    // mining rig with a robotic arm and drill
-    { const { x, y } = rig;
-      g.fillStyle = '#4b5570'; g.fillRect(x - 3, y - 2, 7, 2); g.fillRect(x, y - 10, 1, 8);
-      g.fillStyle = '#d9dee8'; g.fillRect(x - 1, y - 11, 3, 2);
-      const a1 = -.6 + Math.sin(t * .9) * .35, l1 = 6, l2 = 6;
-      const ex = x + Math.cos(a1) * l1, ey = y - 10 + Math.sin(a1) * l1 * -1;
-      const a2 = a1 - 1.9 + Math.sin(t * .9 + 1) * .3;
-      const hx = ex + Math.cos(a2) * l2, hy = ey - Math.sin(a2) * l2;
-      g.fillStyle = '#e2701e';
-      for (let s = 0; s <= 1; s += .12) { g.fillRect(Math.round(x + (ex - x) * s), Math.round(y - 10 + (ey - y + 10) * s), 1, 1); g.fillRect(Math.round(ex + (hx - ex) * s), Math.round(ey + (hy - ey) * s), 1, 1); }
-      if (Math.sin(t * 20) > 0) { g.fillStyle = '#fff1a8'; g.fillRect(Math.round(hx), Math.round(hy) + 1, 1, 1); }
-      g.fillStyle = Math.sin(t * 3) > 0 ? '#ff5a5a' : '#5a1a1a'; g.fillRect(x, y - 12, 1, 1);
-    }
-
-    // rovers driving over the terrain
-    for (const r of rovers) {
-      if (!reduce) r.x += r.sp * dt;
-      if (r.x > W + 10) r.x = -10; if (r.x < -10) r.x = W + 10;
-      const sx = Math.round(r.x), sy = surfY(clamp(sx + 4, 0, W - 1)) - 5;
-      sprite(ROVER, sx, sy, roverPal, t * Math.sign(r.sp));
-      if (Math.sin(t * 2.5 + r.ph) > .6) { g.fillStyle = '#6fe3ff'; g.fillRect(sx + 4, sy - 1, 1, 1); }
     }
   }
 
-  let rafId, lastDraw = 0;
+  /* ============ MARS (ERC rover): dusk on Mars ============ */
+  function makeMars() {
+    let W, H, hz, sky, land, dust, rovers, devil, heli, nextDevil = 0;
+    const ROVER = ['.....m....', '....mmm...', '.k..m.....', 'bbbbbbbbbb', '.rr.rr.rr.', '.w..w..w..'];
+    const rpal = { m: '#e6e1d6', k: '#c9c2b4', b: (t, rx) => rx < 2 ? '#d8d2c4' : '#f2ede2', r: '#7a6f66', w: (t, rx) => ((rx + Math.floor(t * 5)) % 3 ? '#2a1d18' : '#5a4a40') };
+    function build() {
+      [W, H] = size(); hz = Math.round(H * .6);
+      let c; [sky, c] = off(W, H);
+      gradient(c, W, 0, hz + 1, ['#0c0405', '#1f0b09', '#3d160f', '#6b2d1a', '#9a5233', '#c48455', '#d9a87a']);
+      for (let i = 0; i < W * hz / 260; i++) { c.fillStyle = `rgba(255,235,220,${R(.15, .5).toFixed(2)})`; c.fillRect(RI(0, W), RI(0, Math.round(hz * .35)), 1, 1); }
+      // the setting sun: small and white, with the blue glow Martian dust gives sunsets
+      const sx = Math.round(W * .3), sy = hz - 3;
+      halo(c, sx, sy, 4, 34, '110,175,255', .5); halo(c, sx, sy, 3, 15, '150,205,255', .75); halo(c, sx, sy, 2, 7, '215,238,255', .9); disc(c, sx, sy, 3, '#f4fbff');
+      // Phobos and Deimos
+      const px = Math.round(W * .68), py = Math.round(H * .14);
+      c.fillStyle = '#8c7a6c'; c.fillRect(px - 2, py - 1, 5, 3); c.fillRect(px - 1, py - 2, 3, 1); c.fillRect(px - 1, py + 2, 2, 1);
+      c.fillStyle = '#5c4c42'; c.fillRect(px + 1, py, 2, 2);
+      c.fillStyle = '#a89484'; c.fillRect(Math.round(W * .86), Math.round(H * .24), 2, 1);
+      // land: far mesas, mid hills, dune plain
+      let k; [land, k] = off(W, H);
+      for (let x = 0; x < W; x++) {
+        const mesa = hz - 3 - Math.round(Math.max(0, vnoise(x / 26, 3) - .35) * 30 / 3) * 3;
+        k.fillStyle = '#4f1f14'; k.fillRect(x, mesa, 1, hz - mesa + 1);
+        const hill = hz - Math.round(vnoise(x / 11, 9) * 7);
+        k.fillStyle = '#6e2e1a'; k.fillRect(x, hill, 1, hz - hill + 1);
+      }
+      const gi = k.getImageData(0, 0, W, H), gd = gi.data, soil = ['#8f4a29', '#7d3d21', '#6a321b', '#552715', '#401d10'].map(hex);
+      for (let y = hz; y < H; y++) for (let x = 0; x < W; x++) {
+        const t = (y - hz) / (H - hz), n = vnoise(x / 10, y / 3.5) * .9 + Math.sin(x / 8 + y / 2.2) * .12;
+        const col = soil[clamp(Math.floor(t * 3.2 + n * 1.4 + dither(x, y) * .7), 0, 4)], i = (y * W + x) * 4;
+        gd[i] = col[0]; gd[i + 1] = col[1]; gd[i + 2] = col[2]; gd[i + 3] = 255;
+      }
+      k.putImageData(gi, 0, 0);
+      for (let x = 0; x < W; x++) { k.fillStyle = '#b06a40'; k.fillRect(x, hz, 1, 1); }
+      for (let n = 0; n < W / 9; n++) {                     // rocks
+        const x = RI(0, W), y = RI(hz + 3, H - 2), s = RI(1, 3);
+        k.fillStyle = '#2e140b'; k.fillRect(x, y, s + 1, s); k.fillStyle = '#b8754a'; k.fillRect(x, y, s, 1);
+      }
+      // lander with round solar arrays
+      const lx = Math.round(W * .8), ly = hz + Math.round((H - hz) * .28);
+      [-6, 6].forEach(d => { disc(k, lx + d, ly - 6, 3, '#2c3a52'); k.fillStyle = '#4a6a9a'; k.fillRect(lx + d - 1, ly - 7, 2, 1); });
+      k.fillStyle = '#d9b44a'; k.fillRect(lx - 3, ly - 8, 7, 4); k.fillStyle = '#e8dcc2'; k.fillRect(lx - 2, ly - 9, 5, 1);
+      k.fillStyle = '#9a8f80'; [[-3, 1], [3, 1]].forEach(([d]) => { k.fillRect(lx + d, ly - 4, 1, 4); }); k.fillRect(lx - 1, ly - 12, 1, 3);
+      heli = { x0: lx - 14, y0: ly - 2, x: lx - 14, y: ly - 2, ph: 0 };
+      rovers = [{ x: R(0, W), y: hz + Math.round((H - hz) * .55), sp: 3, trail: [] }, { x: R(0, W), y: hz + Math.round((H - hz) * .82), sp: -4.2, trail: [] }];
+      dust = Array.from({ length: Math.round(W / 2.5) }, () => ({ x: R(0, W), y: R(H * .25, H), sp: R(3, 9), ph: R(0, 6) }));
+      devil = null; nextDevil = 0;
+    }
+    function frame(now, dt) {
+      const t = now / 1000;
+      g.drawImage(sky, 0, 0); g.drawImage(land, 0, 0);
+      // dust devil wandering across the plain
+      if (!reduce && !devil && now > nextDevil) devil = { x: R(W * .1, W * .9), y: hz + RI(6, Math.round((H - hz) * .5)), life: 0, dir: Math.random() < .5 ? -1 : 1 };
+      if (devil) {
+        devil.life += dt; devil.x += devil.dir * 2.5 * dt;
+        const fade = Math.min(1, devil.life / 2, (10 - devil.life) / 2);
+        for (let h = 0; h < 30; h++) {
+          const w = 1 + h * .22, ox = Math.sin(t * 9 + h * .45) * w;
+          g.fillStyle = `rgba(214,160,112,${(.4 * fade * (1 - h / 34)).toFixed(3)})`;
+          g.fillRect(Math.round(devil.x + ox), devil.y - h, 1, 1); g.fillRect(Math.round(devil.x - ox * .6), devil.y - h, 1, 1);
+        }
+        if (devil.life > 10) { devil = null; nextDevil = now + R(4000, 9000); }
+      }
+      // rovers leave wheel tracks that fade
+      for (const r of rovers) {
+        if (!reduce) r.x += r.sp * dt;
+        if (r.x > W + 12 || r.x < -12) { r.x = r.sp > 0 ? -12 : W + 12; r.trail = []; }
+        const tx = Math.round(r.x + (r.sp > 0 ? 0 : 9));
+        if (!r.trail.length || r.trail[r.trail.length - 1] !== tx) { r.trail.push(tx); if (r.trail.length > 160) r.trail.shift(); }
+        r.trail.forEach((x, i) => { g.fillStyle = `rgba(40,16,8,${(.55 * i / r.trail.length).toFixed(3)})`; g.fillRect(x, r.y + 5, 1, 1); g.fillRect(x, r.y + 3, 1, 1); });
+        const rows = r.sp < 0 ? ROVER.map(s => [...s].reverse().join('')) : ROVER;
+        spr(rows, r.x, r.y - 1, rpal, t);
+        if (Math.sin(t * 3 + r.y) > .5) { g.fillStyle = '#7fe0ff'; g.fillRect(Math.round(r.x + (r.sp > 0 ? 5 : 4)), r.y - 2, 1, 1); }
+      }
+      // helicopter drone: hop, hover, land
+      if (!reduce) heli.ph += dt;
+      const cyc = heli.ph % 14, up = cyc < 2 ? cyc / 2 : cyc < 10 ? 1 : cyc < 12 ? 1 - (cyc - 10) / 2 : 0;
+      const hx = heli.x0 + (cyc > 2 && cyc < 10 ? Math.sin((cyc - 2) / 8 * Math.PI) * 22 : 0), hy = heli.y0 - up * 22;
+      g.fillStyle = '#c9c2b4'; g.fillRect(Math.round(hx), Math.round(hy) - 2, 3, 2);
+      g.fillStyle = '#2a1d18'; g.fillRect(Math.round(hx) + 1, Math.round(hy) - 4, 1, 2);
+      if (up > 0 && Math.sin(t * 40) > 0) { g.fillStyle = '#e6e1d6'; g.fillRect(Math.round(hx) - 3, Math.round(hy) - 4, 9, 1); }
+      g.fillStyle = '#7a6f66'; g.fillRect(Math.round(hx), Math.round(hy), 1, 1); g.fillRect(Math.round(hx) + 2, Math.round(hy), 1, 1);
+      // drifting dust
+      for (const p of dust) {
+        if (!reduce) p.x += p.sp * dt; if (p.x > W) p.x = 0;
+        g.fillStyle = 'rgba(226,176,128,.45)'; g.fillRect(Math.round(p.x), Math.round(p.y + Math.sin(t + p.ph) * 2), 1, 1);
+      }
+    }
+    return { build, frame };
+  }
+
+  /* ============ FARM (HSM-Terra): sunrise over crop rows ============ */
+  function makeFarm() {
+    let W, H, hz, vp, K, sky, field, clouds, bots, birds, mill;
+    const GH = ['.l.....', 'bbbbbbb', 'bbsbbbb', 'bbbbbbc', 'w.....w'];
+    const gpal = { l: (t) => ['#d9483b', '#e8a21c', '#3fae5a'][Math.floor(t * 2) % 3], b: '#c3cad1', s: '#ffffff', c: '#3c4a5a', w: '#23272b' };
+    function build() {
+      [W, H] = size(); hz = Math.round(H * .5); vp = W * .5; K = 7;
+      let c; [sky, c] = off(W, H);
+      gradient(c, W, 0, hz + 1, ['#0e2142', '#1d4170', '#3a7196', '#78aeb0', '#e6c27d', '#ffd9a0']);
+      const sx = Math.round(W * .72), sy = hz - 2;
+      halo(c, sx, sy, 6, 26, '255,209,102', .35); disc(c, sx, sy, 7, '#ffe9a8'); disc(c, sx, sy, 5, '#fff6d6');
+      // tree line, hills, barn
+      for (let x = 0; x < W; x++) {
+        const hill = hz - Math.round(vnoise(x / 30, 2) * 6);
+        c.fillStyle = '#2d4a3c'; c.fillRect(x, hill, 1, hz - hill + 1);
+        const tr = hz - Math.round(Math.max(0, vnoise(x / 4, 7) - .45) * 9);
+        c.fillStyle = '#1c3527'; c.fillRect(x, tr, 1, hz - tr + 1);
+      }
+      const bx = Math.round(W * .14);
+      c.fillStyle = '#8a2a20'; c.fillRect(bx, hz - 7, 10, 7);
+      for (let i = 0; i < 4; i++) c.fillRect(bx - 1 + i, hz - 8 - i, 12 - i * 2, 1);
+      c.fillStyle = '#f1e3c8'; c.fillRect(bx + 4, hz - 4, 2, 4); c.fillRect(bx + 1, hz - 6, 8, 1);
+      c.fillStyle = '#5c6b73'; c.fillRect(bx + 12, hz - 11, 3, 11); c.fillStyle = '#7d8c94'; c.fillRect(bx + 12, hz - 12, 3, 1);
+      mill = { x: Math.round(W * .88), y: hz - 16 };
+      c.fillStyle = '#e8e4dc'; c.fillRect(mill.x, mill.y, 1, 16);
+      // crop rows in perspective: plants and soil alternate across the field
+      let k; [field, k] = off(W, H);
+      const img = k.getImageData(0, 0, W, H), d = img.data;
+      const soil = ['#4a2f1c', '#5b3a22', '#3d2617'].map(hex), leaf = ['#2f6b30', '#3f8f3a', '#5fb043', '#a0d444'].map(hex);
+      for (let y = hz + 1; y < H; y++) {
+        const dep = (y - hz) / (H - hz);
+        for (let x = 0; x < W; x++) {
+          const u = (x - vp) / (y - hz) * 2.2, f = u * K / 2 - Math.floor(u * K / 2), i = (y * W + x) * 4;
+          let col;
+          const period = (2 / K) * (y - hz) / 2.2;            // row spacing in pixels at this depth
+          if (period < 3.2) {                                   // too far to resolve rows: blend to a green haze
+            col = (dither(x, y) < .62 ? leaf : soil)[dither(x, y) < .62 ? clamp(Math.floor(vnoise(x / 3, y) * 2), 0, 1) : 0];
+          } else if (Math.abs(f - .5) < .22 + .05 * Math.sin(y * 1.7 + x)) {
+            const lv = clamp(Math.floor(dep * 2.6 + vnoise(x / 2, y / 2) * 1.3 + dither(x, y) * .6), 0, 3);
+            col = leaf[lv];
+          } else col = soil[clamp(Math.floor(vnoise(x / 3, y / 3) * 2.2 + dither(x, y) * .5), 0, 2)];
+          d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+        }
+      }
+      k.putImageData(img, 0, 0);
+      // clouds
+      clouds = Array.from({ length: Math.max(3, Math.round(W / 70)) }, () => {
+        const w = RI(14, 26), h = RI(5, 8); const [cc, cx] = off(w, h);
+        for (let i = 0; i < 5; i++) disc(cx, R(4, w - 4), R(h * .45, h - 2), R(2, h * .55), '#f6eadb');
+        cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = '#d9b9a8'; cx.fillRect(0, h - 2, w, 2);
+        return { c: cc, x: R(0, W), y: R(H * .05, hz * .55), sp: R(1, 2.5) };
+      });
+      bots = Array.from({ length: 4 }, (_, i) => ({ row: [-2, -1, 1, 2][i], dep: R(.05, 1), sp: R(.035, .06) }));
+      birds = { x: -20, y: H * .2, next: 0 };
+    }
+    function frame(now, dt) {
+      const t = now / 1000;
+      g.drawImage(sky, 0, 0);
+      for (const c of clouds) { if (!reduce) c.x += c.sp * dt; if (c.x > W + 30) c.x = -30; g.drawImage(c.c, Math.round(c.x), Math.round(c.y)); }
+      // windmill blades
+      const a0 = reduce ? .3 : t * 1.4;
+      for (let b = 0; b < 4; b++) { const a = a0 + b * Math.PI / 2; for (let r = 1; r <= 6; r++) { g.fillStyle = '#e8e4dc'; g.fillRect(Math.round(mill.x + Math.cos(a) * r), Math.round(mill.y + Math.sin(a) * r), 1, 1); } }
+      // birds
+      if (!reduce) { birds.x += 8 * dt; if (birds.x > W + 20) { birds.x = -20; birds.y = R(H * .08, hz * .6); } }
+      for (let i = 0; i < 5; i++) {
+        const bx = Math.round(birds.x - Math.abs(i - 2) * 4), by = Math.round(birds.y + Math.abs(i - 2) * 2), up = Math.sin(t * 9 + i) > 0;
+        g.fillStyle = '#1b2a3a'; g.fillRect(bx, by, 1, 1); g.fillRect(bx - 1, by - (up ? 1 : 0), 1, 1); g.fillRect(bx + 1, by - (up ? 1 : 0), 1, 1);
+      }
+      g.drawImage(field, 0, 0);
+      // Grasshopper robots driving up the gaps between rows, growing as they come closer
+      for (const b of bots) {
+        if (!reduce) b.dep += b.sp * dt * (.3 + b.dep);
+        if (b.dep > 1.08) b.dep = .03;
+        const y = hz + b.dep * (H - hz), u = 2 * b.row / K;      // centre of a soil gap
+        const x = vp + u * (y - hz) / 2.2;
+        if (b.dep < .18) { g.fillStyle = '#c3cad1'; g.fillRect(Math.round(x), Math.round(y) - 1, 2, 1); continue; }
+        const sc = b.dep < .5 ? 1 : 2;
+        for (let ry = 0; ry < GH.length; ry++) for (let rx = 0; rx < GH[ry].length; rx++) {
+          const ch = GH[ry][rx]; if (ch === '.') continue;
+          let c = gpal[ch]; if (typeof c === 'function') c = c(t); g.fillStyle = c;
+          g.fillRect(Math.round(x - 3.5 * sc + rx * sc), Math.round(y - 5 * sc + ry * sc), sc, sc);
+        }
+      }
+    }
+    return { build, frame };
+  }
+
+  /* ============ AURORA (Junction, Helsinki): winter night with humanoids ============ */
+  function makeAurora() {
+    let W, H, hz, sky, ground, snow, walkers, wins;
+    function build() {
+      [W, H] = size(); hz = Math.round(H * .8);
+      let c; [sky, c] = off(W, H);
+      gradient(c, W, 0, hz + 1, ['#01030a', '#030820', '#071233', '#0d1d45', '#142a56']);
+      for (let i = 0; i < W * H / 150; i++) { c.fillStyle = `rgba(220,230,255,${R(.2, .9).toFixed(2)})`; c.fillRect(RI(0, W), RI(0, hz), 1, 1); }
+      let k; [ground, k] = off(W, H);
+      // skyline: blocks, a domed hall and a clock tower, windows lit
+      wins = [];
+      let x = 0;
+      while (x < W) {
+        const bw = RI(6, 16), bh = RI(Math.round(H * .06), Math.round(H * .2)), top = hz - bh;
+        k.fillStyle = '#0a1226'; k.fillRect(x, top, bw, bh + 1);
+        k.fillStyle = '#e9f1ff'; k.fillRect(x, top, bw, 1);           // snow on the roof
+        for (let wy = top + 2; wy < hz - 2; wy += 3) for (let wx = x + 1; wx < x + bw - 1; wx += 2) if (Math.random() < .35) wins.push({ x: wx, y: wy, p: R(0, 6), c: Math.random() < .8 ? '#ffd37a' : '#7cffb2' });
+        x += bw + RI(0, 3);
+      }
+      const dx = Math.round(W * .42), dyy = hz - Math.round(H * .16);
+      k.fillStyle = '#0a1226'; k.fillRect(dx - 10, dyy, 21, hz - dyy);
+      disc(k, dx, dyy, 7, '#0e1a33'); k.fillStyle = '#0a1226'; k.fillRect(dx - 8, dyy, 17, 8);
+      k.fillStyle = '#e9f1ff'; for (let i = -6; i <= 6; i++) k.fillRect(dx + i, dyy - Math.round(Math.sqrt(49 - i * i)), 1, 1);
+      k.fillStyle = '#0e1a33'; k.fillRect(dx - 1, dyy - 11, 3, 4); k.fillRect(dx, dyy - 13, 1, 2);
+      // snowy ground
+      gradient(k, W, hz, H, ['#c9d6ea', '#a9b9d6', '#7f93ba', '#5a6d98']);
+      // pines in front
+      for (let n = 0; n < W / 12; n++) {
+        const px = RI(0, W), ph = RI(6, 14), base = hz + RI(0, 3);
+        for (let r = 0; r < ph; r++) { const hw = Math.floor(r / 2.2); k.fillStyle = r % 3 === 0 ? '#dfe9f7' : '#0c1f1e'; k.fillRect(px - hw, base - ph + r, hw * 2 + 1, 1); }
+        k.fillStyle = '#2a1a12'; k.fillRect(px, base, 1, 2);
+      }
+      snow = Array.from({ length: Math.round(W * H / 90) }, () => ({ x: R(0, W), y: R(0, H), sp: R(4, 10), ph: R(0, 6) }));
+      walkers = Array.from({ length: 3 }, (_, i) => ({ x: R(0, W), sp: (i % 2 ? -1 : 1) * R(3, 5), box: i !== 1, y: hz + 4 + i * Math.max(3, Math.round((H - hz) * .25)) }));
+    }
+    function aurora(t, seed, yb, amp, h0, colLo, colHi) {
+      for (let x = 0; x < W; x++) {
+        const base = yb + Math.sin(x / 23 + t * .35 + seed) * amp + Math.sin(x / 9 - t * .6 + seed) * 2;
+        const h = h0 + 10 * Math.sin(x / 31 + t * .25 + seed);
+        const I = .55 + .45 * Math.sin(x / 6 + t * 1.2 + seed * 3) * Math.sin(x / 17 - t * .5);
+        for (let j = 0; j < h; j++) {
+          const f = j / h, v = I * (1 - f) * (f < .1 ? f * 10 : 1);
+          if (v > dither(x, Math.round(base - j)) * .95) { g.fillStyle = f < .55 ? colLo : colHi; g.globalAlpha = .25 + .55 * v; g.fillRect(x, Math.round(base - j), 1, 1); }
+        }
+      }
+      g.globalAlpha = 1;
+    }
+    const HUM = [['.h.', 'hvh', '.b.', 'aba', '.b.', 'l.l'], ['.h.', 'hvh', '.b.', 'aba', '.b.', '.l.']];
+    function frame(now, dt) {
+      const t = reduce ? 6 : now / 1000;
+      g.drawImage(sky, 0, 0);
+      aurora(t, 0, H * .32, 7, 22, '#7cffb2', '#c58bff');
+      aurora(t, 2.1, H * .22, 5, 14, '#5ee8c8', '#8f7bff');
+      g.drawImage(ground, 0, 0);
+      for (const w of wins) { g.globalAlpha = .7 + .3 * Math.sin(t * 2 + w.p); g.fillStyle = w.c; g.fillRect(w.x, w.y, 1, 1); }
+      g.globalAlpha = 1;
+      // humanoids walking through the snow, some carrying boxes to sort
+      for (const w of walkers) {
+        if (!reduce) w.x += w.sp * dt; if (w.x > W + 6) w.x = -6; if (w.x < -6) w.x = W + 6;
+        const fr = HUM[Math.floor(t * 4 + w.y) % 2];
+        spr(fr, w.x, w.y - 6, { h: '#2a2e33', v: '#5fd0ff', b: '#d7dde4', a: '#9aa3ad', l: '#3a4047' }, t);
+        if (w.box) { g.fillStyle = ['#d9483b', '#2f6fc4', '#3fae5a'][Math.round(w.y) % 3]; g.fillRect(Math.round(w.x) + (w.sp > 0 ? 3 : -2), w.y - 4, 2, 2); }
+      }
+      for (const s of snow) {
+        if (!reduce) { s.y += s.sp * dt; s.x += Math.sin(t + s.ph) * 2 * dt; } if (s.y > H) { s.y = -1; s.x = R(0, W); }
+        g.fillStyle = 'rgba(240,246,255,.85)'; g.fillRect(Math.round(s.x), Math.round(s.y), 1, 1);
+      }
+    }
+    return { build, frame };
+  }
+
+  /* ============ TRACK (F1TENTH): night circuit, cars racing with LiDAR fans ============ */
+  function makeTrack() {
+    let W, H, base, pts, L, cars, tw, flashes;
+    const P = s => pts[((Math.floor(s) % L) + L) % L];
+    function build() {
+      [W, H] = size();
+      let c; [base, c] = off(W, H);
+      const img = c.createImageData(W, H), d = img.data;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const n = hash(x, y), v = 10 + (n > .93 ? 10 : 0) + (x % 24 === 0 || y % 24 === 0 ? 5 : 0), i = (y * W + x) * 4;
+        d[i] = v; d[i + 1] = v + 1; d[i + 2] = v + 5; d[i + 3] = 255;
+      }
+      c.putImageData(img, 0, 0);
+      // the circuit: a closed loop with a chicane and a hairpin
+      const cx = W / 2, cy = H * .55, A = W * .4, B = H * .3;
+      pts = [];
+      for (let i = 0; i < 1400; i++) {
+        const a = i / 1400 * Math.PI * 2;
+        pts.push([cx + A * Math.cos(a) + W * .04 * Math.cos(3 * a), cy + B * Math.sin(a) + H * .07 * Math.sin(2 * a)]);
+      }
+      L = pts.length; tw = Math.max(4, Math.round(Math.min(W, H) * .04));
+      // run-off, tarmac, kerbs, edge lines
+      for (const [x, y] of pts) disc(c, x, y, tw + 3, '#13251a');
+      for (const [x, y] of pts) disc(c, x, y, tw, '#262931');
+      const curv = i => { const a = P(i - 12), b = P(i), e = P(i + 12); const a1 = Math.atan2(b[1] - a[1], b[0] - a[0]), a2 = Math.atan2(e[1] - b[1], e[0] - b[0]); let dd = Math.abs(a2 - a1); if (dd > Math.PI) dd = 2 * Math.PI - dd; return dd; };
+      for (let i = 0; i < L; i += 1) {
+        const [x, y] = P(i), [x2, y2] = P(i + 1), nx = -(y2 - y), ny = x2 - x, nl = Math.hypot(nx, ny) || 1;
+        const kerb = curv(i) > .2;
+        for (const side of [-1, 1]) {
+          const ex = x + nx / nl * tw * side, ey = y + ny / nl * tw * side;
+          if (kerb) { c.fillStyle = Math.floor(i / 9) % 2 ? '#e8e8e8' : '#d8283c'; c.fillRect(Math.round(ex), Math.round(ey), 1, 1); }
+          else if (Math.floor(i / 6) % 2) { c.fillStyle = 'rgba(230,230,230,.55)'; c.fillRect(Math.round(ex - nx / nl * side), Math.round(ey - ny / nl * side), 1, 1); }
+        }
+      }
+      // start / finish chequers
+      { const [x, y] = P(0), [x2, y2] = P(3), nx = -(y2 - y), ny = x2 - x, nl = Math.hypot(nx, ny);
+        for (let s = -tw; s <= tw; s++) for (let r = 0; r < 2; r++) { c.fillStyle = (s + r) % 2 ? '#ffffff' : '#111111'; c.fillRect(Math.round(x + nx / nl * s + r), Math.round(y + ny / nl * s), 1, 1); } }
+      // grandstand + floodlights along the top
+      c.fillStyle = '#1b1e27'; c.fillRect(Math.round(W * .3), 2, Math.round(W * .4), 7);
+      flashes = Array.from({ length: Math.round(W / 6) }, () => ({ x: RI(Math.round(W * .3), Math.round(W * .7)), y: RI(3, 8), p: R(0, 50) }));
+      for (let i = 0; i < 7; i++) { const fx = Math.round(W * (.08 + i * .14)); halo(c, fx, Math.round(H * .08), 0, 8, '255,240,200', .12); c.fillStyle = '#fff6d8'; c.fillRect(fx, Math.round(H * .08), 1, 1); }
+      cars = ['#ff3b55', '#3ad1ff', '#ffd23a', '#f2f2f2'].map((col, i) => ({ s: i * L / 4 + R(0, 40), col, base: R(150, 175), lane: R(-.35, .35), trail: [] }));
+      cars.curv = curv;
+    }
+    function frame(now, dt) {
+      const t = now / 1000;
+      g.drawImage(base, 0, 0);
+      for (const f of flashes) if ((t * 3 + f.p) % 7 < .12) { g.fillStyle = '#ffffff'; g.fillRect(f.x, f.y, 1, 1); }
+      for (const car of cars) {
+        const k = cars.curv(Math.floor(car.s));
+        if (!reduce) car.s += car.base * (1 - Math.min(.55, k * 1.4)) * dt;
+        const [x, y] = P(car.s), [x2, y2] = P(car.s + 4), hd = Math.atan2(y2 - y, x2 - x);
+        const nx = -Math.sin(hd), ny = Math.cos(hd), px = x + nx * tw * car.lane, py = y + ny * tw * car.lane;
+        car.trail.push([px, py]); if (car.trail.length > 14) car.trail.shift();
+        car.trail.forEach(([tx, ty], i) => { g.globalAlpha = i / car.trail.length * .45; g.fillStyle = car.col; g.fillRect(Math.round(tx), Math.round(ty), 1, 1); });
+        g.globalAlpha = 1;
+        // LiDAR fan ahead of the car
+        for (let r = -6; r <= 6; r++) {
+          const a = hd + r * .17, len = 11 + Math.sin(t * 7 + r) * 2;
+          for (let q = 3; q < len; q += 2) { if (dither(Math.round(px + q), Math.round(py + r)) > .55) continue; g.fillStyle = 'rgba(58,209,255,.35)'; g.fillRect(Math.round(px + Math.cos(a) * q), Math.round(py + Math.sin(a) * q), 1, 1); }
+        }
+        // the car: 5 long, 3 wide, rotated to its heading
+        for (let lx = -2; lx <= 2; lx++) for (let ly = -1; ly <= 1; ly++) {
+          const wheel = Math.abs(ly) === 1 && Math.abs(lx) === 2;
+          g.fillStyle = wheel ? '#0a0a0a' : (lx === 1 && ly === 0 ? '#1d2125' : car.col);
+          g.fillRect(Math.round(px + Math.cos(hd) * lx - Math.sin(hd) * ly), Math.round(py + Math.sin(hd) * lx + Math.cos(hd) * ly), 1, 1);
+        }
+      }
+    }
+    return { build, frame };
+  }
+
+  /* ---------- theme switching ---------- */
+  const scenes = { space: makeSpace(), mars: makeMars(), farm: makeFarm(), aurora: makeAurora(), track: makeTrack() };
+  let name = 'space', cur = scenes.space, lastT = 0, rafId, lastDraw = 0, swap;
+  function draw(now) { const dt = Math.min(.1, (now - lastT) / 1000 || 0); lastT = now; cur.frame(now, dt); }
   function loop(now) {
     rafId = requestAnimationFrame(loop);
     if (now - lastDraw < 1000 / 24) return;      // a calm 24 fps suits pixel art
-    lastDraw = now; frame(now);
+    lastDraw = now; draw(now);
   }
+  window.bgTheme = n => {
+    if (!scenes[n] || n === name) return;
+    name = n;
+    document.body.dataset.theme = n;
+    document.dispatchEvent(new CustomEvent('bgtheme', { detail: n }));
+    cv.classList.add('fade');
+    clearTimeout(swap);
+    swap = setTimeout(() => {
+      cur = scenes[n]; cur.build(); draw(reduce ? 8000 : performance.now());
+      cv.classList.remove('fade');
+    }, reduce ? 0 : 380);
+  };
   let rs;
-  addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { build(); frame(performance.now()); }, 150); });
+  addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { cur.build(); draw(reduce ? 8000 : performance.now()); }, 150); });
   document.addEventListener('visibilitychange', () => {
     if (reduce) return;
-    if (document.hidden) cancelAnimationFrame(rafId); else { last = performance.now(); rafId = requestAnimationFrame(loop); }
+    if (document.hidden) cancelAnimationFrame(rafId); else { lastT = performance.now(); rafId = requestAnimationFrame(loop); }
   });
-  build();
-  if (reduce) frame(8000); else { nextFly = performance.now() + 1500; rafId = requestAnimationFrame(loop); }
+  cur.build();
+  if (reduce) draw(8000); else rafId = requestAnimationFrame(loop);
 })();
 </script>
 </body>
